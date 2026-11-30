@@ -38,7 +38,7 @@ Besides the educational materials, we held 14 weekly in-person workshops for 74 
 
 ### Open materials
 
-All the materials we prepared this semester are available in our \\[GitHub repository\\](\[[https://github.com/ap-java-aut/workshop-content\](https://github.com/ap-java-aut/workshop-content)](https://github.com/ap-java-aut/workshop-content](https://github.com/ap-java-aut/workshop-content))), and anyone can use them. Our goal is for the course documents to be reviewed every year by that semester's teaching assistants, improved, and become a living resource for students of this course and for anyone who wants to learn Java and object-oriented programming.
+All the materials we prepared this semester are available in our [GitHub repository](\[[https://github.com/ap-java-aut/workshop-content\](https://github.com/ap-java-aut/workshop-content)](https://github.com/ap-java-aut/workshop-content](https://github.com/ap-java-aut/workshop-content))), and anyone can use them. Our goal is for the course documents to be reviewed every year by that semester's teaching assistants, improved, and become a living resource for students of this course and for anyone who wants to learn Java and object-oriented programming.
 
 ### Thanks
 
@@ -46,4 +46,4 @@ Thank you to the instructors, Dr. Mehdi Ghatee and Dr. Behnam Yousefimehr, for g
 
 None of this would have been possible without our team of 20 undergraduate students. Thank you all for your hard work this semester.
 
-You can see all my roles in the experience section of my \\[portfolio\\](/#experience).
+You can see all my roles in the experience section of my [portfolio](/#experience).
