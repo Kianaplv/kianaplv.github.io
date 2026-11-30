@@ -5,6 +5,8 @@ description: "Posts by Kiana Pahlevan on AI, LLMs and software engineering, orig
 permalink: /blog/
 ---
 
+{%- include blog-style.html -%}
+
 <div class="blog-page">
 
   <header class="blog-intro">
@@ -18,20 +20,21 @@ permalink: /blog/
     {%- assign words = post.content | strip_html | number_of_words -%}
     {%- assign mins = words | divided_by: 180 | plus: 1 -%}
     <li class="blog-card" lang="{{ post.lang | default: site.lang }}"{% if post.lang == 'fa' %} dir="rtl"{% endif %}>
-      <div class="blog-card-meta">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-        <span>&middot; {{ mins }} min read</span>
+      <div class="blog-card-header">
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+        <div class="blog-card-date">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> &middot; {{ mins }} min read
+        </div>
       </div>
-      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
       <p class="blog-card-excerpt">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
-      <span class="blog-card-more">{% if post.lang == 'fa' %}ادامه مطلب{% else %}Read more{% endif %}</span>
-      {%- if post.tags.size > 0 -%}
-      <div class="blog-tags">
-        {%- for tag in post.tags -%}
-        <span class="blog-tag">#{{ tag }}</span>
-        {%- endfor -%}
+      <div class="blog-card-footer">
+        <div class="blog-tags">
+          {%- for tag in post.tags -%}
+          <span class="blog-tag">#{{ tag }}</span>
+          {%- endfor -%}
+        </div>
+        <span class="blog-card-more">{% if post.lang == 'fa' %}ادامه مطلب &larr;{% else %}Read more &rarr;{% endif %}</span>
       </div>
-      {%- endif -%}
     </li>
     {%- endfor -%}
   </ul>

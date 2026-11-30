@@ -11,6 +11,8 @@ layout: default
 {%- assign mins = words | divided_by: 180 | plus: 1 -%}
 {%- if page.lang == 'fa' -%}{%- assign text_dir = 'rtl' -%}{%- else -%}{%- assign text_dir = 'ltr' -%}{%- endif -%}
 
+{%- include blog-style.html -%}
+
 <div class="blog-page">
 
   <nav class="blog-breadcrumb" aria-label="Breadcrumb">
@@ -37,20 +39,22 @@ layout: default
       {%- endif -%}
     </header>
 
-    <div class="blog-post-content">
-      {{ content }}
+    <div class="blog-post-card">
+      <div class="blog-post-content">
+        {{ content }}
+      </div>
     </div>
 
-    {%- if page.linkedin_url -%}
-    <aside class="blog-linkedin" dir="ltr">
-      <p>This post was originally published on LinkedIn.</p>
-      <a class="blog-linkedin-btn" href="{{ page.linkedin_url }}" target="_blank" rel="noopener">
-        <i class="fab fa-linkedin" aria-hidden="true"></i> View the original post &amp; join the discussion
-      </a>
-    </aside>
-    {%- endif -%}
-
   </article>
+
+  {%- if page.linkedin_url -%}
+  <aside class="blog-linkedin">
+    <p>This post was originally published on LinkedIn.</p>
+    <a class="blog-linkedin-btn" href="{{ page.linkedin_url }}" target="_blank" rel="noopener">
+      <i class="fab fa-linkedin" aria-hidden="true"></i> View the original post &amp; join the discussion
+    </a>
+  </aside>
+  {%- endif -%}
 
   <nav class="blog-post-nav" aria-label="More posts">
     {%- if page.previous -%}
