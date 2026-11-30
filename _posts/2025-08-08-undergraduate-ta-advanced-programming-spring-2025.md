@@ -1,5 +1,4 @@
 ---
-
 layout: blog-post
 
 title: "Starting as an Undergraduate Teaching Assistant for Advanced Programming and Workshop"
@@ -9,7 +8,6 @@ description: "I started as an Undergraduate TA for Advanced Programming and Work
 lang: en
 
 tags: [TeachingAssistant, AmirkabirUniversity, AdvancedProgramming, Java]
-
 ---
 
 I'm happy to share that I'm starting a new position as Undergraduate Teaching Assistant at Amirkabir University of Technology (Tehran Polytechnic)!
@@ -38,7 +36,7 @@ Besides the educational materials, we held 14 weekly in-person workshops for 74 
 
 ### Open materials
 
-All the materials we prepared this semester are available in our [GitHub repository](\[[https://github.com/ap-java-aut/workshop-content\](https://github.com/ap-java-aut/workshop-content)](https://github.com/ap-java-aut/workshop-content](https://github.com/ap-java-aut/workshop-content))), and anyone can use them. Our goal is for the course documents to be reviewed every year by that semester's teaching assistants, improved, and become a living resource for students of this course and for anyone who wants to learn Java and object-oriented programming.
+All the materials we prepared this semester are available in our [GitHub repository](https://github.com/ap-java-aut/workshop-content), and anyone can use them. Our goal is for the course documents to be reviewed every year by that semester's teaching assistants, improved, and become a living resource for students of this course and for anyone who wants to learn Java and object-oriented programming.
 
 ### Thanks
 
