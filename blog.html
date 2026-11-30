@@ -17,13 +17,11 @@ permalink: /blog/
   {%- if site.posts.size > 0 -%}
   <ul class="blog-list">
     {%- for post in site.posts -%}
-    {%- assign words = post.content | strip_html | number_of_words -%}
-    {%- assign mins = words | divided_by: 180 | plus: 1 -%}
     <li class="blog-card" lang="{{ post.lang | default: site.lang }}"{% if post.lang == 'fa' %} dir="rtl"{% endif %}>
       <div class="blog-card-header">
         <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
         <div class="blog-card-date">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> &middot; {{ mins }} min read
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
         </div>
       </div>
       <p class="blog-card-excerpt">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
@@ -33,7 +31,9 @@ permalink: /blog/
           <span class="blog-tag">#{{ tag }}</span>
           {%- endfor -%}
         </div>
-        <span class="blog-card-more">{% if post.lang == 'fa' %}ادامه مطلب &larr;{% else %}Read more &rarr;{% endif %}</span>
+        <a class="blog-card-more" href="{{ post.url | relative_url }}">
+          {% if post.lang == 'fa' %}ادامه مطلب &larr;{% else %}Read more &rarr;{% endif %}
+        </a>
       </div>
     </li>
     {%- endfor -%}
