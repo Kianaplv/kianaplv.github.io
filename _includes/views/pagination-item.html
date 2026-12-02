@@ -15,15 +15,15 @@
 {%- include functions.html func='get_value' -%}
 {%- assign image_height = return | default: '160px' -%}
 
-{%- assign name = 'excerpt.default_image' -%}
-{%- include functions.html func='get_value' -%}
-{%- assign default_image = return -%}
-
-{%- assign post_image = post.excerpt_image
-  | default: post.banner.image
-  | default: post.banner
-  | default: default_image
-  | default: '/assets/images/default-image.jpeg' -%}
+{%- comment -%}
+  Like LinkedIn: the post's own image if it has one, otherwise a preview of
+  the first link in the post (see _plugins/link_preview.rb), otherwise nothing.
+{%- endcomment -%}
+{%- assign post_image = post.image.path
+  | default: post.image
+  | default: post.excerpt_image
+  | default: post.banner.image -%}
+{%- assign link_preview = post.link_preview -%}
 
 <li class="post-item {{ post_item_class }}">
   <h2 class="post-title">
@@ -42,6 +42,14 @@
     {%- if post_image and post_image != 'NO_EXCERPT_IMAGE' -%}
     <a  class="post-image" href="{{ post_url }}" style="flex: 0 1 {{ image_width }}">
       <div style="background-image: url({{ post_image | relative_url }}); height: {{ image_height }}"></div>
+    </a>
+    {%- elsif link_preview and link_preview.image -%}
+    <a class="post-image post-link-preview" href="{{ link_preview.url }}" target="_blank" rel="noopener" style="flex: 0 1 {{ image_width }}">
+      <div style="background-image: url('{{ link_preview.image }}'); height: {{ image_height }}"></div>
+      <span class="post-link-preview-caption">
+        {%- if link_preview.title -%}<strong>{{ link_preview.title | escape }}</strong>{%- endif -%}
+        <small>{{ link_preview.domain }}</small>
+      </span>
     </a>
     {%- endif -%}
     <a class="post-text" href="{{ post_url }}">

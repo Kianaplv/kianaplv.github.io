@@ -1,0 +1,15 @@
+{%- comment -%}
+  LinkedIn-style link preview card.
+  Usage: {% include link-preview.html preview=post.link_preview %}
+  `preview` is filled in by _plugins/link_preview.rb.
+{%- endcomment -%}
+{%- assign lp = include.preview -%}
+{%- if lp and lp.image -%}
+<a class="link-preview" href="{{ lp.url }}" target="_blank" rel="noopener" dir="ltr">
+  <span class="link-preview-image" style="background-image: url('{{ lp.image }}')"></span>
+  <span class="link-preview-body">
+    {%- if lp.title -%}<span class="link-preview-title">{{ lp.title | escape }}</span>{%- endif -%}
+    <span class="link-preview-domain">{{ lp.domain }}</span>
+  </span>
+</a>
+{%- endif -%}

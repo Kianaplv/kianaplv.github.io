@@ -196,6 +196,58 @@ ul.blog-list > li.blog-card { list-style: none; }
 .blog-back { margin-top: 1.5rem; }
 .blog-back a { color: var(--brand-color); font-weight: 600; text-decoration: none; }
 
+/* ---------- Post image & LinkedIn-style link preview ---------- */
+.blog-card-image, .blog-post-image {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0 0 1rem 0;
+}
+.link-preview {
+  position: relative;
+  z-index: 1; /* stay clickable above the card's full-card link */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0 0 1rem 0;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  text-decoration: none !important;
+  transition: all 0.25s ease;
+}
+.blog-post-card .link-preview { margin: 1.5rem 0 0 0; }
+.link-preview:hover { border-color: var(--brand-color); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+.link-preview-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.91 / 1; /* the standard Open Graph / LinkedIn ratio */
+  max-height: 320px;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--card-border);
+}
+.link-preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+.link-preview-title {
+  color: var(--primary-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.link-preview-domain { color: var(--secondary-text); font-size: 0.8rem; }
+
 @media (max-width: 768px) {
   .blog-page { padding: 1.25rem 0 3rem; }
   .blog-intro h1, .blog-post-header h1 { font-size: 1.6rem; }

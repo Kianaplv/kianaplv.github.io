@@ -5,7 +5,10 @@ description: "One or two sentences (about 150 characters) that summarize the pos
 lang: en                       # use "fa" for a Persian post (switches the page to right-to-left)
 tags: [AI, LLM]                # put the LinkedIn hashtags here (without #)
 linkedin_url: "https://www.linkedin.com/posts/..."
-# image: /assets/images/blog/my-post.jpg   # optional: preview image when the link is shared
+# image: /assets/images/blog/my-post.jpg   # optional: the post's own image (shown in the post lists and when shared)
+# Like LinkedIn: with no image, the first link in the post is shown as a link preview.
+# link_preview_url: "https://..."  # optional: preview this link instead of the first one
+# link_preview: false              # optional: never show a link preview for this post
 ---
 
 Paste the LinkedIn post text here. Line breaks are kept as you wrote them.

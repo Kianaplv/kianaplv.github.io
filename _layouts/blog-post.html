@@ -38,8 +38,15 @@ layout: default
 
     <div class="blog-post-card">
       <div class="blog-post-content">
+        {%- assign own_image = page.image.path | default: page.image -%}
+        {%- if own_image -%}
+        <img class="blog-post-image" src="{{ own_image | relative_url }}" alt="{{ page.title | escape }}">
+        {%- endif -%}
         {{ content }}
       </div>
+      {%- unless own_image -%}
+      {% include link-preview.html preview=page.link_preview %}
+      {%- endunless -%}
     </div>
 
   </article>
