@@ -248,3 +248,15 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
 .home-all-posts { margin: 0.5rem 0 1.5rem; }
 .home-all-posts a { color: #6366f1; font-weight: 600; text-decoration: none; }
 .home-all-posts a:hover { text-decoration: underline; }
+
+/* Dark mode: the home page post list uses a fixed dark grey for the excerpt,
+   date and "Read More", which disappears on the dark background. */
+html[data-theme="dark"] .pagination .post-text,
+html[data-theme="dark"] .pagination .post-text p,
+html[data-theme="dark"] .pagination .post-meta {
+    color: #E7E9E9;
+}
+html[data-theme="dark"] .pagination .post-meta { color: #9CA3AF; }
+html[data-theme="dark"] .pagination .read_more { color: #91a7ff; }
+html[data-theme="dark"] .post-link-preview-caption small { color: #9CA3AF; opacity: 1; }
+html[data-theme="dark"] .home-all-posts a { color: #91a7ff; }
