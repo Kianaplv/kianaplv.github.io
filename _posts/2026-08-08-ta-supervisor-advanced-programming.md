@@ -1,7 +1,7 @@
 ---
 layout: blog-post
 
-title: "Teaching Assistant Supervisor for Advanced Programming at Amirkabir University of Technology"
+title: "Supervisor Teaching Assistant for Advanced Programming at Amirkabir University of Technology"
 
 description: "Supervising 26 Teaching Assistants for Advanced Programming at Amirkabir University of Technology with Dr. Rouhollah Ahmadian."
 
