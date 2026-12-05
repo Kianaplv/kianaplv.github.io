@@ -260,3 +260,12 @@ html[data-theme="dark"] .pagination .post-meta { color: #9CA3AF; }
 html[data-theme="dark"] .pagination .read_more { color: #91a7ff; }
 html[data-theme="dark"] .post-link-preview-caption small { color: #9CA3AF; opacity: 1; }
 html[data-theme="dark"] .home-all-posts a { color: #91a7ff; }
+
+/* Footer: last updated date */
+.site-last-updated {
+    margin: 0.75rem 0 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+html[data-theme="dark"] .site-last-updated { color: #9CA3AF; }

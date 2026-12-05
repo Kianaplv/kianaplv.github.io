@@ -28,6 +28,11 @@
           </a>
         {% endif %}
       </div>
+
+      <!-- Date of the last build, updates automatically on every push -->
+      <p class="site-last-updated">
+        Last updated: <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%B %-d, %Y" }}</time>
+      </p>
     </div>
   </div>
 </footer>
