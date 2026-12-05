@@ -3,7 +3,7 @@
 # Link previews for posts, like LinkedIn.
 #
 # For every post that has no image of its own (front matter `image`), this
-# finds the first external link in the post text, downloads that page while the
+# takes the external links in the post text, downloads that page while the
 # site is being built, and reads its Open Graph tags (og:image, og:title,
 # og:site_name). The result is stored as `link_preview` on the post:
 #
@@ -32,11 +32,11 @@ module LinkPreview
   @cache = {}
 
   class << self
-    def first_link(markdown, site_host)
+    def links(markdown, site_host)
       links = []
       markdown.scan(/\]\((https?:\/\/[^\s)]+)\)/) { |m| links << [Regexp.last_match.begin(0), m[0]] }
       markdown.scan(/(?<![(\[<"'=])\bhttps?:\/\/[^\s)\]>"']+/) { links << [Regexp.last_match.begin(0), Regexp.last_match[0]] }
-      links.sort_by(&:first).map(&:last).map { |u| u.sub(/[.,;:!?]+\z/, "") }.find do |url|
+      links.sort_by(&:first).map(&:last).map { |u| u.sub(/[.,;:!?]+\z/, "") }.uniq.select do |url|
         host = (URI.parse(url).host rescue nil)
         host && host !~ SKIP_HOSTS && host != site_host && !url.include?("linkedin.com/feed/hashtag")
       end
@@ -119,10 +119,10 @@ module LinkPreview
       site.posts.docs.each do |post|
         next if post.data["image"] || post.data["link_preview"] == false
 
-        url = post.data["link_preview_url"] || LinkPreview.first_link(post.content.to_s, site_host)
-        next unless url
-
-        preview = LinkPreview.fetch(url)
+        # The chosen link first, then every link in the post in order, until
+        # one of them gives a preview.
+        candidates = [post.data["link_preview_url"], *LinkPreview.links(post.content.to_s, site_host)].compact.uniq
+        preview = candidates.lazy.map { |url| LinkPreview.fetch(url) }.find(&:itself)
         post.data["link_preview"] = preview if preview
       end
     end
