@@ -261,11 +261,18 @@ html[data-theme="dark"] .pagination .read_more { color: #91a7ff; }
 html[data-theme="dark"] .post-link-preview-caption small { color: #9CA3AF; opacity: 1; }
 html[data-theme="dark"] .home-all-posts a { color: #91a7ff; }
 
-/* Footer: last updated date */
+/* Footer: last updated date, pinned to the bottom-left corner of the page */
+footer.site-footer { position: relative; }
 .site-last-updated {
-    margin: 0.75rem 0 0;
-    text-align: right;
-    font-size: 0.8rem;
+    position: absolute;
+    left: 1.25rem;
+    bottom: 0.6rem;
+    margin: 0;
+    font-size: 0.75rem;
     color: #6b7280;
+}
+@media (max-width: 600px) {
+    /* not enough room beside the icons on phones: put it under them */
+    .site-last-updated { position: static; padding: 0.25rem 0 0.6rem; }
 }
 html[data-theme="dark"] .site-last-updated { color: #9CA3AF; }
