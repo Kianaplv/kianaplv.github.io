@@ -1,4 +1,5 @@
 ---
+
 layout: blog-post
 
 title: "Teaching Assistant Supervisor for Advanced Programming at Amirkabir University of Technology"
@@ -9,10 +10,9 @@ lang: en
 
 pinned: true
 
-tags: [TeachingAssistant, AmirkabirUniversity, AdvancedProgramming, Java]
+tags: \[TeachingAssistant, AmirkabirUniversity, AdvancedProgramming, Java\]
 
-linkedin_url: "https://www.linkedin.com/posts/kiana-pahlevan-9b033634b_ap-java-aut-share-7491783937380470784-WHiV/"
----
+## linkedin\_url: "[https://www.linkedin.com/posts/kiana-pahlevan-9b033634b\_ap-java-aut-share-7491783937380470784-WHiV/](https://www.linkedin.com/posts/kiana-pahlevan-9b033634b_ap-java-aut-share-7491783937380470784-WHiV/)"
 
 Last semester, I had the privilege of serving as one of the Teaching Assistant Supervisors for the Advanced Programming course at Amirkabir University of Technology (Tehran Polytechnic), working alongside Dr. Rouhollah Ahmadian and a team of 26 Teaching Assistants to shape and improve the learning experience of the course.
 
@@ -26,7 +26,7 @@ Each week, we prepared hands-on workshop exercises to help students apply that w
 
 We carefully reviewed every workshop exercise and homework submission and provided each student with specific written feedback, including clear explanations of their mistakes and suggestions for improvement.
 
-All the materials from this semester are available in the [course repository](https://github.com/ap-java-aut).
+All the materials from this semester are available in the [course repository](https://github.com/ap-java-aut/workshop-content).
 
 I'm sincerely grateful to Dr. Ahmadian for this opportunity and for trusting us with an active role in designing and delivering the learning experience of this course.
 
