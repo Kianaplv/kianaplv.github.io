@@ -303,3 +303,21 @@ html:not([data-theme="dark"]) header.site-header .menu-icon > svg { fill: #37415
     font-weight: 700;
     letter-spacing: 0.05em;
 }
+
+/* ---------- Persian (Google Translate → فارسی, and Persian blog posts) ----------
+   Vazirmatn: open-source Persian font (SIL OFL, assets/fonts/Vazirmatn-OFL.txt).
+   It is only downloaded when Persian text is shown. */
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("/assets/fonts/Vazirmatn-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+html.translated-rtl :is(body, h1, h2, h3, h4, h5, h6, p, li, a, button, div, span, strong, small, time, label):not([class*="fa-"]):not(.fa):not(.fab):not(.fas):not(.far) {
+    font-family: "Vazirmatn", Tahoma, sans-serif !important;
+}
+/* translated page reads right-to-left */
+html.translated-rtl .page-content { direction: rtl; text-align: right; }
+html.translated-rtl .page-content ul { padding-left: 0; padding-right: 1.4rem; }
+html.translated-rtl .page-content p,
+html.translated-rtl .page-content li { line-height: 1.9; }
