@@ -14,6 +14,7 @@
   <ul class="post-list {{ image_style }}">
     {%- if paginator == site -%}
       <!-- Home page: pinned posts (front matter `pinned: true`) and the latest post -->
+      {%- assign show_new_badge = false -%}
       {%- assign post_item_class = "top-post" -%}
       {%- assign pinned_posts = site.posts | where_exp: "item", "item.pinned == true" -%}
       {%- for post in pinned_posts -%}
@@ -23,7 +24,9 @@
       {%- assign post_item_class = "" -%}
       {%- for post in site.posts -%}
         {%- if post.pinned == true -%}{%- continue -%}{%- endif -%}
+        {%- assign show_new_badge = true -%}
         {%- include views/pagination-item.html -%}
+        {%- assign show_new_badge = false -%}
         {%- break -%}
       {%- endfor -%}
     {%- else -%}

@@ -1,4 +1,9 @@
+{%- comment -%}
+  TOP/PINNED shows on pinned posts (via the .top-post class).
+  NEW shows only where show_new_badge is set: on the home page that is the
+  latest post, not every post.
+{%- endcomment -%}
 <span class="post-badges">
-  <span class="post-badge badge-top">TOP</span>
-  <span class="post-badge badge-new">NEW</span>
+  <span class="post-badge badge-top">PINNED</span>
+  {%- if show_new_badge -%}<span class="post-badge badge-new">NEW</span>{%- endif -%}
 </span>
