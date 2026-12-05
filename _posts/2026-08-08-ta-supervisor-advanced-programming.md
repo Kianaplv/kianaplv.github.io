@@ -1,5 +1,4 @@
 ---
-
 layout: blog-post
 
 title: "Teaching Assistant Supervisor for Advanced Programming at Amirkabir University of Technology"
@@ -10,7 +9,8 @@ lang: en
 
 pinned: true
 
-tags: \[TeachingAssistant, AmirkabirUniversity, AdvancedProgramming, Java\]
+tags: [TeachingAssistant, AmirkabirUniversity, AdvancedProgramming, Java]
+---
 
 Last semester, I had the privilege of serving as one of the Teaching Assistant Supervisors for the Advanced Programming course at Amirkabir University of Technology (Tehran Polytechnic), working alongside Dr. Rouhollah Ahmadian and a team of 26 Teaching Assistants to shape and improve the learning experience of the course.
 

@@ -1,5 +1,4 @@
 ---
-
 layout: blog-post
 
 title: "Starting as an Undergraduate Teaching Assistant for Advanced Programming and Workshop"
@@ -8,7 +7,8 @@ description: "I started as an Undergraduate TA for Advanced Programming and Work
 
 lang: en
 
-## tags: \[TeachingAssistant, AmirkabirUniversity, AdvancedProgramming, Java\]
+tags: [TeachingAssistant, AmirkabirUniversity, AdvancedProgramming, Java]
+---
 
 I'm happy to share that I'm starting a new position as Undergraduate Teaching Assistant at Amirkabir University of Technology (Tehran Polytechnic)!
 
