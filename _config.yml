@@ -25,7 +25,7 @@ title: Kiana Pahlevan Portfolio
 
 # Social settings
 github_username: "Kianaplv"
-linkedin_username: "Kiana Pahlevan"
+linkedin_username: "kiana-pahlevan-9b033634b"
 email: "kiana.pahlevan05@gmail.com"
 location: "Tehran, Iran"
 
@@ -46,10 +46,10 @@ author: Kiana Pahlevan
 copyright: ""
 
 description: >- # this means to ignore newlines until "baseurl:"
-  Portfolio of Kiana Pahlevan, Junior Data Scientist and Computer Science Student at Amirkabir University of Technology.
+  Portfolio of Kiana Pahlevan, Junior Data Engineer and Computer Science Student at Amirkabir University of Technology.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://kianapahlevan.ir" # the base hostname & protocol for your site, e.g. https://example.com
-favicon: "" # the favicon for your site
+url: "https://kianapahlevan.com" # the base hostname & protocol for your site, e.g. https://example.com
+favicon: "/assets/images/avatar.png" # the favicon for your site
 
 # Yat date format
 # refer to https://shopify.github.io/liquid/filters/date/ if you want to customize this
@@ -66,7 +66,7 @@ header_transparent: true
 # content_width: "920px"
 
 # Google analytics - GA4
-google_analytics: [G-EX36R2YEGQ]
+# Google Analytics is set up directly in _includes/head.html (G-M787QHNJF6)
 enableDNT: "false"
 
 # If you want to generate website sitemap, you can set true

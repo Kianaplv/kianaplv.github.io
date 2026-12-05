@@ -11,6 +11,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
   <a href="#experience">Experience</a>
   <a href="#projects">Projects</a>
   <a href="#certificates">Certificates</a>
+  <a href="#volunteer">Volunteer</a>
   <a href="#languages">Languages</a>
   <a href="{{ '/blog/' | relative_url }}">Blog</a>
   <a href="/assets/Kiana_Pahlevan_cv.pdf" class="btn-primary nav-cv-btn" download>Download CV</a>
@@ -99,7 +100,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
 
 <!-- Work Experience Section -->
 <div id="experience" class="work-experience-section reveal">
-  <h2>WORK EXPERIENCE</h2>
+  <h2>Work Experience</h2>
 
   <div class="custom-job-item">
     <div class="job-header">
@@ -191,7 +192,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
 
 <!-- Certificates Section (چیدمان ۲×۲، دکمه پیش‌نمایش داخل بدنه) -->
 <section id="certificates" class="certificates-section reveal">
-    <h2>CERTIFICATES</h2>
+    <h2>Certificates</h2>
     <div class="cert-grid">
 
         <div class="custom-cert-item">
@@ -201,7 +202,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
                 <p class="cert-desc">Completed with distinction (98/100). Worked with real-world datasets covering data cleaning, analysis, and visualization using Python.</p>
                 <button class="cert-preview-btn">🖼️ Preview Certificate</button>
                 <div class="cert-image-wrapper" style="display: none;">
-                    <img src="{{ '/assets/certificates/data-analysis.jpeg' | relative_url }}" alt="Data Analysis Certificate" class="cert-image" data-no-lightbox>
+                    <img src="{{ '/assets/certificates/data-analysis.jpeg' | relative_url }}" alt="Data Analysis Certificate" class="cert-image" loading="lazy" decoding="async">
                 </div>
                 <a href="{{ '/assets/certificates/data-analysis.jpeg' | relative_url }}" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
             </div>
@@ -214,7 +215,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
                 <p class="cert-desc">Completed with distinction (98/100). Hands-on work with neural networks and machine learning models in Python.</p>
                 <button class="cert-preview-btn">🖼️ Preview Certificate</button>
                 <div class="cert-image-wrapper" style="display: none;">
-                    <img src="{{ '/assets/certificates/machine-learning.jpeg' | relative_url }}" alt="Machine Learning Certificate" class="cert-image" data-no-lightbox>
+                    <img src="{{ '/assets/certificates/machine-learning.jpeg' | relative_url }}" alt="Machine Learning Certificate" class="cert-image" loading="lazy" decoding="async">
                 </div>
                 <a href="{{ '/assets/certificates/machine-learning.jpeg' | relative_url }}" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
             </div>
@@ -226,7 +227,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
                 <p class="cert-issuer">Quera College <span class="cert-date">· 2025</span></p>
                 <button class="cert-preview-btn">🖼️ Preview Certificate</button>
                 <div class="cert-image-wrapper" style="display: none;">
-                    <img src="{{ '/assets/certificates/git.jpeg' | relative_url }}" alt="Git Practical Training Certificate" class="cert-image" data-no-lightbox>
+                    <img src="{{ '/assets/certificates/git.jpeg' | relative_url }}" alt="Git Practical Training Certificate" class="cert-image" loading="lazy" decoding="async">
                 </div>
                 <a href="https://quera.org/certificate/sC0QtitQ/" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
             </div>
@@ -238,7 +239,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
                 <p class="cert-issuer">Quera College <span class="cert-date">· 2024</span></p>
                 <button class="cert-preview-btn">🖼️ Preview Certificate</button>
                 <div class="cert-image-wrapper" style="display: none;">
-                    <img src="{{ '/assets/certificates/data-structures.jpeg' | relative_url }}" alt="Data Structures Certificate" class="cert-image" data-no-lightbox>
+                    <img src="{{ '/assets/certificates/data-structures.jpeg' | relative_url }}" alt="Data Structures Certificate" class="cert-image" loading="lazy" decoding="async">
                 </div>
                 <a href="https://quera.org/certificate/GS3XJhAv/" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
             </div>
@@ -248,8 +249,8 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
 </section>
 
 <!-- Volunteer Experience Section -->
-<div class="volunteer-section reveal">
-  <h2>VOLUNTEER EXPERIENCE</h2>
+<div id="volunteer" class="volunteer-section reveal">
+  <h2>Volunteer Experience</h2>
 
   <div class="custom-volunteer-item">
     <div class="volunteer-header">
@@ -288,7 +289,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
 
 <!-- Languages Section -->
 <section id="languages" class="languages-section reveal">
-    <h2>LANGUAGES</h2>
+    <h2>Languages</h2>
     <div class="lang-grid">
         <div class="custom-lang-item">
             <span class="lang-name">English</span>
@@ -396,7 +397,11 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
 }
 
 html { scroll-behavior: smooth; }
-section[id], div[id] { scroll-margin-top: 70px; }
+section[id], div[id] { scroll-margin-top: 90px; }
+
+/* the sticky menu needs a background, otherwise its text sits on top of the content */
+.section-nav { background: rgba(255, 255, 255, 0.85); }
+html[data-theme="dark"] .section-nav { background: rgba(31, 36, 42, 0.85); }
 
 .hero-section { text-align: left; padding: 3rem 0; margin-bottom: 2rem; }
 .hero-content { display: flex; align-items: center; justify-content: flex-start; gap: 5rem; max-width: 900px; margin: 0; flex-direction: row-reverse; }
@@ -535,7 +540,10 @@ a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
 .lang-level { color: var(--secondary-text); font-size: 0.95rem; }
 
 @media (max-width: 768px) {
-  .section-nav { gap: 1rem; font-size: 0.85rem; }
+  /* on phones and tablets the menu wraps to 2+ lines: let it scroll away instead of covering the screen */
+  .section-nav { gap: 0.4rem 1rem; font-size: 0.85rem; position: static; }
+  .section-nav a { padding: 0.35rem 0; }
+  section[id], div[id] { scroll-margin-top: 80px; }
   .nav-cv-btn { margin-left: 0; }
   .hero-content { flex-direction: column; text-align: center; gap: 2rem; max-width: 100%; }
   .avatar { width: 150px; height: 150px; }

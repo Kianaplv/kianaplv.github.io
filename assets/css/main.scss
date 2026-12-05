@@ -276,3 +276,23 @@ footer.site-footer { position: relative; }
     .site-last-updated { position: static; padding: 0.25rem 0 0.6rem; }
 }
 html[data-theme="dark"] .site-last-updated { color: #9CA3AF; }
+
+/* Link preview on the home page: the theme gives the image a flex size that
+   collapses it to 0 when the card stacks vertically. Keep it at its own height. */
+.pagination .post-excerpt .post-image.post-link-preview > div:first-child {
+    flex: none;
+    width: 100%;
+}
+@media (max-width: 800px) {
+    /* the card stacks vertically here: don't let the 38.2% width rule squash it */
+    .pagination .post-excerpt .post-image.post-link-preview { flex: none !important; }
+}
+.post-link-preview-caption strong { unicode-bidi: plaintext; text-align: start; }
+
+/* Tags are labels (the theme's tag pages are not used) */
+.post-tags span.post-tag { cursor: default; color: #6366f1; }
+.post-tags span.post-tag:hover { color: #6366f1; }
+html[data-theme="dark"] .post-tags span.post-tag, html[data-theme="dark"] .post-tags span.post-tag:hover { color: #91a7ff; }
+
+/* Phone menu icon (☰): the theme makes it white, which is invisible on the light header */
+html:not([data-theme="dark"]) header.site-header .menu-icon > svg { fill: #374151 !important; }
