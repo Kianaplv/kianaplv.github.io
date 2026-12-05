@@ -12,8 +12,6 @@ pinned: true
 
 tags: \[TeachingAssistant, AmirkabirUniversity, AdvancedProgramming, Java\]
 
-## linkedin\_url: "[https://www.linkedin.com/posts/kiana-pahlevan-9b033634b\_ap-java-aut-share-7491783937380470784-WHiV/](https://www.linkedin.com/posts/kiana-pahlevan-9b033634b_ap-java-aut-share-7491783937380470784-WHiV/)"
-
 Last semester, I had the privilege of serving as one of the Teaching Assistant Supervisors for the Advanced Programming course at Amirkabir University of Technology (Tehran Polytechnic), working alongside Dr. Rouhollah Ahmadian and a team of 26 Teaching Assistants to shape and improve the learning experience of the course.
 
 In previous semesters, when I served as a Teaching Assistant myself, a solid foundation had already been laid. Our goal this time was to build on it.
