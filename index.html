@@ -197,7 +197,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
                 <p class="cert-desc">Completed with distinction (98/100). Worked with real-world datasets covering data cleaning, analysis, and visualization using Python.</p>
                 <button class="cert-preview-btn">🖼️ Preview Certificate</button>
                 <div class="cert-image-wrapper" style="display: none;">
-                    <img src="{{ '/assets/certificates/data-analysis.jpeg' | relative_url }}" alt="Data Analysis Certificate" class="cert-image">
+                    <img src="{{ '/assets/certificates/data-analysis.jpeg' | relative_url }}" alt="Data Analysis Certificate" class="cert-image" data-no-lightbox>
                 </div>
                 <a href="{{ '/assets/certificates/data-analysis.jpeg' | relative_url }}" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
             </div>
@@ -210,7 +210,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
                 <p class="cert-desc">Completed with distinction (98/100). Hands-on work with neural networks and machine learning models in Python.</p>
                 <button class="cert-preview-btn">🖼️ Preview Certificate</button>
                 <div class="cert-image-wrapper" style="display: none;">
-                    <img src="{{ '/assets/certificates/machine-learning.jpeg' | relative_url }}" alt="Machine Learning Certificate" class="cert-image">
+                    <img src="{{ '/assets/certificates/machine-learning.jpeg' | relative_url }}" alt="Machine Learning Certificate" class="cert-image" data-no-lightbox>
                 </div>
                 <a href="{{ '/assets/certificates/machine-learning.jpeg' | relative_url }}" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
             </div>
@@ -222,7 +222,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
                 <p class="cert-issuer">Quera College <span class="cert-date">· 2025</span></p>
                 <button class="cert-preview-btn">🖼️ Preview Certificate</button>
                 <div class="cert-image-wrapper" style="display: none;">
-                    <img src="{{ '/assets/certificates/git.jpeg' | relative_url }}" alt="Git Practical Training Certificate" class="cert-image">
+                    <img src="{{ '/assets/certificates/git.jpeg' | relative_url }}" alt="Git Practical Training Certificate" class="cert-image" data-no-lightbox>
                 </div>
                 <a href="https://quera.org/certificate/sC0QtitQ/" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
             </div>
@@ -234,7 +234,7 @@ description: "Kiana Pahlevan - Computer Science student & Junior Data Engineer"
                 <p class="cert-issuer">Quera College <span class="cert-date">· 2024</span></p>
                 <button class="cert-preview-btn">🖼️ Preview Certificate</button>
                 <div class="cert-image-wrapper" style="display: none;">
-                    <img src="{{ '/assets/certificates/data-structures.jpeg' | relative_url }}" alt="Data Structures Certificate" class="cert-image">
+                    <img src="{{ '/assets/certificates/data-structures.jpeg' | relative_url }}" alt="Data Structures Certificate" class="cert-image" data-no-lightbox>
                 </div>
                 <a href="https://quera.org/certificate/GS3XJhAv/" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
             </div>
@@ -576,30 +576,28 @@ document.addEventListener("DOMContentLoaded", function () {
   }, { threshold: 0.12 });
   reveals.forEach(el => observer.observe(el));
 
-  // Toggle certificate preview
+  // Toggle certificate preview: the button stays visible and switches
+  // between "Preview" and "Hide", so the image can always be closed.
   document.querySelectorAll('.cert-preview-btn').forEach(button => {
+    const showLabel = button.innerHTML;
+    const hideLabel = '✕ Hide Certificate';
     button.addEventListener('click', function() {
       const card = this.closest('.custom-cert-item');
       const wrapper = card.querySelector('.cert-image-wrapper');
-      if (wrapper.style.display === 'none') {
-        wrapper.style.display = 'block';
-        this.style.display = 'none';
-      } else {
-        wrapper.style.display = 'none';
-        this.style.display = 'inline-block';
-      }
+      const open = wrapper.style.display === 'none';
+      wrapper.style.display = open ? 'block' : 'none';
+      this.innerHTML = open ? hideLabel : showLabel;
     });
   });
 
-  // بستن عکس با کلیک روی خود تصویر
+  // Clicking the certificate image also closes it
   document.querySelectorAll('.cert-image-wrapper img').forEach(img => {
+    img.style.cursor = 'zoom-out';
     img.addEventListener('click', function() {
       const card = this.closest('.custom-cert-item');
-      const wrapper = card.querySelector('.cert-image-wrapper');
-      const button = card.querySelector('.cert-preview-btn');
-      wrapper.style.display = 'none';
-      button.style.display = 'inline-block';
+      card.querySelector('.cert-preview-btn').click();
     });
   });
+
 });
 </script>
