@@ -4,7 +4,7 @@ title: "Post title (this becomes the page H1 and the Google title)"
 description: "One or two sentences (about 150 characters) that summarize the post. Shown in Google results and when the link is shared."
 lang: en                       # use "fa" for a Persian post (switches the page to right-to-left)
 tags: [AI, LLM]                # put the LinkedIn hashtags here (without #)
-linkedin_url: "https://www.linkedin.com/posts/..."
+# pinned: true                    # optional: always show this post on the home page
 # image: /assets/images/blog/my-post.jpg   # optional: the post's own image (shown in the post lists and when shared)
 # Like LinkedIn: with no image, the first link in the post is shown as a link preview.
 # link_preview_url: "https://..."  # optional: preview this link instead of the first one
