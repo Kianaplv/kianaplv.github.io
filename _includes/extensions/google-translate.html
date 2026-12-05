@@ -15,9 +15,9 @@
       <li>
         <a href="#" class="lang-select" data-lang="{{ item.lang }}">
           {% if item.img %}
-          <img src="{{ item.img }}" title="{{ item.text }}">
+          <img src="{{ item.img | relative_url }}" title="{{ item.text }}" alt="{{ item.text }}" width="24" height="18">
           {% else %}
-            {{ item.text }}
+            <span class="lang-code" title="{{ item.text }}">{{ item.label | default: item.text }}</span>
           {% endif %}
         </a>
       </li>

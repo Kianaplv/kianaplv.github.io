@@ -1,16 +1,17 @@
 # Translate languages
+# Languages are shown by their code (label), the full name appears on hover (text)
 # langs refer to https://cloud.google.com/translate/docs/languages
 
 - lang: en
-  img: https://cdn.countryflags.com/thumbs/united-states-of-america/flag-400.png
+  label: EN
   text: English
 
 - lang: fr
-  img: https://cdn.countryflags.com/thumbs/france/flag-400.png
-  text: French
+  label: FR
+  text: Français
   
 - lang: fa
-  img: https://cdn.countryflags.com/thumbs/iran/flag-400.png
+  label: FA
   text: فارسی
 
 #- lang: ja

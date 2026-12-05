@@ -14,7 +14,42 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- seo -%}
+  {%- comment -%}
+    SEO tags from jekyll-seo-tag. Pages without their own image get the
+    site's social card (assets/images/social-card.png) as share preview.
+  {%- endcomment -%}
+  {%- capture seo_tags -%}{%- seo -%}{%- endcapture -%}
+  {%- if page.image -%}
+  {{ seo_tags }}
+  {%- else -%}
+  {{ seo_tags | replace: 'name="twitter:card" content="summary"', 'name="twitter:card" content="summary_large_image"' }}
+  <meta property="og:image" content="{{ '/assets/images/social-card.png' | absolute_url }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kiana Pahlevan, Junior Data Engineer" />
+  <meta name="twitter:image" content="{{ '/assets/images/social-card.png' | absolute_url }}" />
+  {%- endif -%}
+  {%- if page.url == '/' -%}
+  {%- comment -%} Tells Google who this site is about (name, job, school, profiles) {%- endcomment -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kiana Pahlevan",
+    "url": "{{ '/' | absolute_url }}",
+    "image": "{{ '/assets/images/social-card.png' | absolute_url }}",
+    "jobTitle": "Junior Data Engineer",
+    "worksFor": { "@type": "Organization", "name": "Thousandways Co. Ltd." },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Amirkabir University of Technology" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Tehran", "addressCountry": "IR" },
+    "knowsAbout": ["Data Engineering", "Python", "FastAPI", "PySpark", "Large Language Models", "Docker"],
+    "sameAs": [
+      "https://github.com/{{ site.github_username }}",
+      "https://www.linkedin.com/in/{{ site.linkedin_username }}"
+    ]
+  }
+  </script>
+  {%- endif -%}
   <link rel="icon" href="{{ site.favicon }}">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
