@@ -20,6 +20,7 @@
 #   link_preview: false                -> never show a link preview
 #   link_preview_url: "https://..."    -> preview this link instead of the first one
 #   link_preview_image: /assets/images/previews/x.png -> use this image in the preview card
+#   link_preview_title: "..."          -> title for that card (used with link_preview_image)
 
 require "net/http"
 require "uri"
@@ -174,18 +175,29 @@ module LinkPreview
         # The chosen link first, then every link in the post in order, until
         # one of them gives a preview.
         candidates = [post.data["link_preview_url"], *LinkPreview.links(post.content.to_s, site_host)].compact.uniq
+        # A hand-picked image in the repo (link_preview_image) is for sites the
+        # build server can't reach: the card is built from the post itself, so
+        # it doesn't depend on that site answering during the build.
+        if post.data["link_preview_image"]
+          url = candidates.first
+          next unless url
+
+          fetched = LinkPreview.fetch(url) || {}
+          domain = (URI.parse(url).host.to_s.sub(/\Awww\./, "") rescue "")
+          post.data["link_preview"] = {
+            "url" => url,
+            "image" => post.data["link_preview_image"],
+            "title" => post.data["link_preview_title"] || fetched["title"],
+            "site" => fetched["site"] || domain,
+            "domain" => domain,
+          }
+          next
+        end
+
         preview = candidates.lazy.map { |url| LinkPreview.fetch(url) }.find(&:itself)
         next unless preview
 
         preview = preview.dup
-        # A hand-picked image in the repo wins (for sites the build server
-        # can't reach); otherwise download the page's own preview image.
-        if post.data["link_preview_image"]
-          preview["remote_image"] = preview["image"]
-          preview["image"] = post.data["link_preview_image"]
-          post.data["link_preview"] = preview
-          next
-        end
         name = LinkPreview.download_image(preview["image"], File.join(cache_dir, IMAGE_DIR))
         if name
           preview["remote_image"] = preview["image"]
