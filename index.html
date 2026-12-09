@@ -179,24 +179,46 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
 
     <div class="project-grid">
         <div class="custom-project-card">
-            <h3> Remote System Management</h3>
-            <p class="tech-stack" translate="no">Cloudflare Tunnel · Docker · SSH</p>
+            <h3>ZhaavSAS</h3>
+            <p class="tech-stack" translate="no">Python · RAG · Local LLMs · Ollama</p>
             <ul>
-                <li>Built a multi-user remote SSH management platform using Cloudflare Tunnel and Docker, enabling secure access without exposing ports</li>
-                <li>Designed isolated containerized environments per user to ensure security and resource separation</li>
+                <li>Built an offline smart assistant based on retrieval-augmented generation (RAG)</li>
+                <li>Runs entirely on locally hosted LLMs, so no data has to leave the organization</li>
             </ul>
-            <span class="private-badge"> Private Project</span>
+            <div class="project-footer"><span class="private-badge">Work project · Private</span></div>
         </div>
 
         <div class="custom-project-card">
-            <h3> Multi-Agent AI Workflow</h3>
+            <h3>Multi-Agent AI Workflow</h3>
             <p class="tech-stack" translate="no">OpenAI API · Ollama · Llama · Qwen · RAG</p>
             <ul>
                 <li>Designed a modular multi-agent system architecture with role-based agent specialization</li>
                 <li>Integrated OpenAI APIs and locally hosted LLMs (Llama, Qwen via Ollama) for flexible inference</li>
                 <li>Implemented a tool-calling framework enabling agents to interact with external APIs and data sources</li>
             </ul>
-            <span class="private-badge"> Private Project</span>
+            <div class="project-footer"><span class="private-badge">Work project · Private</span></div>
+        </div>
+
+        <div class="custom-project-card">
+            <h3>B-Minor Compiler</h3>
+            <p class="tech-stack" translate="no">C++17 · Compiler Design</p>
+            <ul>
+                <li>Implemented a compiler front-end for the B-Minor language: lexer, LL(1) parser and abstract syntax tree (AST)</li>
+                <li>Added error recovery so the parser keeps going and reports several syntax errors in one run</li>
+                <li>Built a syntax highlighter on top of the lexer</li>
+            </ul>
+            <div class="project-footer"><a class="project-link" href="https://github.com/Kianaplv/bminor-compiler" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+        </div>
+
+        <div class="custom-project-card">
+            <h3>Diabetes ML Pipeline</h3>
+            <p class="tech-stack" translate="no">Python · scikit-learn · Pandas · PCA</p>
+            <ul>
+                <li>Built an end-to-end machine learning pipeline to predict diabetes from a structured medical dataset</li>
+                <li>Applied scaling, encoding, feature selection and PCA inside scikit-learn Pipelines to avoid data leakage</li>
+                <li>Compared Logistic Regression, Random Forest, Gradient Boosting and SVM using GridSearchCV and multiple metrics (F1, ROC-AUC)</li>
+            </ul>
+            <div class="project-footer"><a class="project-link" href="https://github.com/Kianaplv/diabetes-ml-pipeline" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
         </div>
     </div>
 </section>
@@ -444,6 +466,11 @@ a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
 
 .tech-stack { font-size: 0.85rem; color: var(--secondary-text); font-weight: 600; margin: 0 0 0.75rem 0 !important; }
 .private-badge { display: inline-block; margin-top: 0.75rem; padding: 0.25rem 0.7rem; font-size: 0.78rem; font-weight: 600; color: var(--secondary-text); background: transparent; border: 1px solid var(--card-border); border-radius: 20px; }
+.custom-project-card { display: flex; flex-direction: column; }
+.project-footer { margin-top: auto; padding-top: 0.75rem; }
+.project-footer .private-badge { margin-top: 0; }
+.project-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.85rem; font-size: 0.85rem; font-weight: 600; color: var(--brand-color) !important; border: 1px solid var(--brand-color); border-radius: 20px; text-decoration: none !important; transition: all 0.25s ease; }
+.project-link:hover { background: var(--brand-color); color: #fff !important; }
 
 
 .work-experience-section, .volunteer-section { margin: 4rem 0; }
