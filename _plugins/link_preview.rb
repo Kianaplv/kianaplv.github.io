@@ -19,6 +19,7 @@
 #   image: /assets/images/blog/x.jpg   -> use this image, no link preview
 #   link_preview: false                -> never show a link preview
 #   link_preview_url: "https://..."    -> preview this link instead of the first one
+#   link_preview_image: /assets/images/previews/x.png -> use this image in the preview card
 
 require "net/http"
 require "uri"
@@ -177,6 +178,14 @@ module LinkPreview
         next unless preview
 
         preview = preview.dup
+        # A hand-picked image in the repo wins (for sites the build server
+        # can't reach); otherwise download the page's own preview image.
+        if post.data["link_preview_image"]
+          preview["remote_image"] = preview["image"]
+          preview["image"] = post.data["link_preview_image"]
+          post.data["link_preview"] = preview
+          next
+        end
         name = LinkPreview.download_image(preview["image"], File.join(cache_dir, IMAGE_DIR))
         if name
           preview["remote_image"] = preview["image"]

@@ -8,6 +8,9 @@ description: "I completed the Career Path Development course by Karnakon, provid
 lang: en
 
 tags: [CareerDevelopment, Karnakon, Internship]
+
+# karnakon.ir can't be reached from GitHub's build servers, so the preview image is kept in the repo
+link_preview_image: /assets/images/previews/karnakon-cpd-course.png
 ---
 
 I recently completed the Career Path Development course by Karnakon, which was provided by my university as part of our summer internship program.
