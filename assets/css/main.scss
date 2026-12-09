@@ -206,3 +206,11 @@ html.translated-rtl .page-content { direction: rtl; text-align: right; }
 html.translated-rtl .page-content ul { padding-left: 0; padding-right: 1.4rem; }
 html.translated-rtl .page-content p,
 html.translated-rtl .page-content li { line-height: 1.9; }
+
+/* Home page link preview image (an <img>, loaded only when scrolled into view) */
+.pagination .post-excerpt .post-image.post-link-preview > img:first-child {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    flex: none;
+}

@@ -45,7 +45,7 @@
     </a>
     {%- elsif link_preview and link_preview.image -%}
     <a class="post-image post-link-preview" href="{{ link_preview.url }}" target="_blank" rel="noopener" style="flex: 0 1 {{ image_width }}">
-      <div style="background-image: url('{{ link_preview.image }}'); height: {{ image_height }}"></div>
+      <img src="{{ link_preview.image | relative_url }}" alt="" loading="lazy" decoding="async" style="height: {{ image_height }}">
       <span class="post-link-preview-caption">
         {%- if link_preview.title -%}<strong>{{ link_preview.title | escape }}</strong>{%- endif -%}
         <small>{{ link_preview.domain }}</small>

@@ -26,83 +26,102 @@
 </div>
 
 <script type="text/javascript">
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement({
-    pageLanguage: '{{ lang }}',
-    autoDisplay: false,
-    layout: google.translate.TranslateElement.InlineLayout.VERTICAL
-  }, 'google_translate_element');
+/* Google Translate is only loaded when someone reaches for the language menu
+   (hover, focus or tap), or when a translation chosen earlier is still active.
+   That saves every other visitor several seconds of Google scripts. */
+(function () {
+  var langSelect = document.querySelector('.ct-language');
+  if (!langSelect) return;
+  var pendingLang = null;
+  var loading = false;
 
-  // Links to cross-origin destinations are unsafe
-  var gll = document.getElementsByClassName('goog-logo-link')[0];
-  if (gll) {
-    gll.setAttribute('rel', 'noopener');
+  function load() {
+    if (loading) return;
+    loading = true;
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    s.async = true;
+    document.body.appendChild(s);
   }
+
+  window.googleTranslateElementInit = function () {
+    new google.translate.TranslateElement({
+      pageLanguage: '{{ lang }}',
+      autoDisplay: false,
+      layout: google.translate.TranslateElement.InlineLayout.VERTICAL
+    }, 'google_translate_element');
+
+    // Links to cross-origin destinations are unsafe
+    var gll = document.getElementsByClassName('goog-logo-link')[0];
+    if (gll) gll.setAttribute('rel', 'noopener');
+
+    if (pendingLang) apply(pendingLang, 0);
+  };
 
   function restoreLang() {
     var iframe = document.getElementsByClassName('goog-te-banner-frame')[0];
     if (!iframe) return;
-
     var innerDoc = iframe.contentDocument || iframe.contentWindow.document;
-    var restore_el = innerDoc.getElementsByTagName("button");
-
+    var restore_el = innerDoc.getElementsByTagName('button');
     for (var i = 0; i < restore_el.length; i++) {
-      if (restore_el[i].id.indexOf("restore") >= 0) {
+      if (restore_el[i].id.indexOf('restore') >= 0) {
         restore_el[i].click();
-        var close_el = innerDoc.getElementsByClassName("goog-close-link");
-        close_el[0].click();
+        var close_el = innerDoc.getElementsByClassName('goog-close-link');
+        if (close_el[0]) close_el[0].click();
         return;
       }
     }
   }
 
   function triggerHtmlEvent(element, eventName) {
-    var event;
-    if (document.createEvent) {
-      event = document.createEvent('HTMLEvents');
-      event.initEvent(eventName, true, true);
-      element.dispatchEvent(event);
+    var event = document.createEvent('HTMLEvents');
+    event.initEvent(eventName, true, true);
+    element.dispatchEvent(event);
+  }
+
+  // The language list fills in a moment after Google's script loads
+  function apply(lang, tries) {
+    var combo = document.querySelector('select.goog-te-combo');
+    if (!combo || combo.options.length < 2) {
+      if (tries < 50) setTimeout(function () { apply(lang, tries + 1); }, 200);
+      return;
+    }
+    pendingLang = null;
+    if (combo.value == lang) {
+      restoreLang();
     } else {
-      event = document.createEventObject();
-      event.eventType = eventName;
-      element.fireEvent('on' + event.eventType, event);
+      combo.value = lang;
+      triggerHtmlEvent(combo, 'change');
     }
   }
 
-  var googleCombo = document.querySelector("select.goog-te-combo");
-  var langSelect = document.querySelector('.ct-language');
-  langSelect.addEventListener('click', function(event) {
-    if (!event.target) {
-      return;
-    }
-
-    var selected = document.querySelector('.ct-language .ct-language-selected');
-    if (selected) {
-      selected.classList.remove('ct-language-selected');
-    }
-
+  langSelect.addEventListener('click', function (event) {
     var target = event.target;
-    while (target && target !== langSelect ) {
-      if (target.matches('.lang-select')) {
-        break;
-      }
+    while (target && target !== langSelect && !target.matches('.lang-select')) {
       target = target.parentElement;
     }
-
-    if (target && target.matches('.lang-select')) {
-      var lang = target.getAttribute('data-lang');
-      if (googleCombo.value == lang) {
-        restoreLang();
-      } else {
-        target.parentElement.classList.add('ct-language-selected');
-        googleCombo.value = lang;
-        triggerHtmlEvent(googleCombo, 'change');
-      }
-    }
-
+    if (!target || !target.matches('.lang-select')) return;
     event.preventDefault();
-  });
-}
-</script>
 
-<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+    var selected = langSelect.querySelector('.ct-language-selected');
+    if (selected) selected.classList.remove('ct-language-selected');
+    target.parentElement.classList.add('ct-language-selected');
+
+    var lang = target.getAttribute('data-lang');
+    if (window.google && google.translate && document.querySelector('select.goog-te-combo')) {
+      apply(lang, 0);
+    } else {
+      pendingLang = lang;
+      load();
+    }
+  });
+
+  // Start loading as soon as someone reaches for the menu
+  ['pointerenter', 'focusin', 'touchstart'].forEach(function (name) {
+    langSelect.addEventListener(name, load, { once: true, passive: true });
+  });
+
+  // A translation chosen on an earlier page is still active: keep it
+  if (/(^|;\s*)googtrans=/.test(document.cookie)) load();
+})();
+</script>

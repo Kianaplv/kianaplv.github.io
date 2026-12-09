@@ -6,7 +6,7 @@
 {%- assign lp = include.preview -%}
 {%- if lp and lp.image -%}
 <a class="link-preview" href="{{ lp.url }}" target="_blank" rel="noopener" dir="ltr">
-  <span class="link-preview-image" style="background-image: url('{{ lp.image }}')"></span>
+  <img class="link-preview-image" src="{{ lp.image | relative_url }}" alt="" loading="lazy" decoding="async">
   <span class="link-preview-body">
     {%- if lp.title -%}<span class="link-preview-title">{{ lp.title | escape }}</span>{%- endif -%}
     <span class="link-preview-domain">{{ lp.domain }}</span>

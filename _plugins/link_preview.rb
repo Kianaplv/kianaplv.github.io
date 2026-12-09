@@ -12,6 +12,9 @@
 # If the page can't be reached or has no og:image, the post simply gets no
 # preview, and the post list shows the text without an image.
 #
+# The preview image is downloaded too and served from the site itself
+# (assets/previews/), so a slow site elsewhere can't slow this one down.
+#
 # Front matter options:
 #   image: /assets/images/blog/x.jpg   -> use this image, no link preview
 #   link_preview: false                -> never show a link preview
@@ -20,12 +23,17 @@
 require "net/http"
 require "uri"
 require "cgi"
+require "digest"
+require "fileutils"
 
 module LinkPreview
   TIMEOUT = 8
   MAX_REDIRECTS = 5
   MAX_BYTES = 1_000_000
-  USER_AGENT = "Mozilla/5.0 (compatible; facebookexternalhit/1.1; +https://kianapahlevan.ir)"
+  MAX_IMAGE_BYTES = 3_000_000
+  IMAGE_DIR = "assets/previews"
+  IMAGE_TYPES = { "image/jpeg" => "jpg", "image/png" => "png", "image/webp" => "webp", "image/gif" => "gif" }.freeze
+  USER_AGENT = "Mozilla/5.0 (compatible; facebookexternalhit/1.1; +https://kianapahlevan.com)"
   # Links that never make a useful preview.
   SKIP_HOSTS = /(^|\.)kianapahlevan\.(ir|com)$/i
 
@@ -54,7 +62,49 @@ module LinkPreview
       end
     end
 
+    # Downloads a preview image so the site serves it itself: other sites can
+    # be slow (one took 30 s to load), and a missing image would break the card.
+    # Returns the file name inside `dir`, or nil (then the remote URL is kept).
+    def download_image(url, dir)
+      @images ||= {}
+      return @images[url] if @images.key?(url)
+
+      @images[url] = begin
+        body, type = get_binary(url)
+        ext = body && IMAGE_TYPES[type.to_s.split(";").first.to_s.strip.downcase]
+        if ext
+          name = "#{Digest::SHA1.hexdigest(url)[0, 16]}.#{ext}"
+          FileUtils.mkdir_p(dir)
+          File.binwrite(File.join(dir, name), body)
+          name
+        end
+      rescue StandardError => e
+        Jekyll.logger.warn "LinkPreview:", "image #{url} not downloaded (#{e.class}: #{e.message})"
+        nil
+      end
+    end
+
     private
+
+    def get_binary(url, redirects = 0)
+      uri = URI.parse(url)
+      http = Net::HTTP.new(uri.host, uri.port)
+      http.use_ssl = uri.scheme == "https"
+      http.open_timeout = TIMEOUT
+      http.read_timeout = TIMEOUT
+      res = http.request(Net::HTTP::Get.new(uri.request_uri, "User-Agent" => USER_AGENT, "Accept" => "image/*"))
+      case res
+      when Net::HTTPRedirection
+        return nil if redirects >= MAX_REDIRECTS || !res["location"]
+
+        get_binary(URI.join(url, res["location"]).to_s, redirects + 1)
+      when Net::HTTPSuccess
+        body = res.body.to_s
+        return nil if body.empty? || body.bytesize > MAX_IMAGE_BYTES
+
+        [body, res["content-type"]]
+      end
+    end
 
     def get(url, redirects = 0)
       uri = URI.parse(url)
@@ -115,6 +165,7 @@ module LinkPreview
     priority :low
 
     def generate(site)
+      @cache_dir = site.in_source_dir(".jekyll-cache", "link-previews")
       site_host = (URI.parse(site.config["url"].to_s).host rescue nil)
       site.posts.docs.each do |post|
         next if post.data["image"] || post.data["link_preview"] == false
@@ -123,8 +174,23 @@ module LinkPreview
         # one of them gives a preview.
         candidates = [post.data["link_preview_url"], *LinkPreview.links(post.content.to_s, site_host)].compact.uniq
         preview = candidates.lazy.map { |url| LinkPreview.fetch(url) }.find(&:itself)
-        post.data["link_preview"] = preview if preview
+        next unless preview
+
+        preview = preview.dup
+        name = LinkPreview.download_image(preview["image"], File.join(cache_dir, IMAGE_DIR))
+        if name
+          preview["remote_image"] = preview["image"]
+          preview["image"] = "/#{IMAGE_DIR}/#{name}"
+          unless site.static_files.any? { |f| f.relative_path == "/#{IMAGE_DIR}/#{name}" }
+            site.static_files << Jekyll::StaticFile.new(site, cache_dir, IMAGE_DIR, name)
+          end
+        end
+        post.data["link_preview"] = preview
       end
     end
+
+    private
+
+    attr_reader :cache_dir
   end
 end
