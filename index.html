@@ -55,46 +55,52 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
 
 <section id="skills" class="skills-section reveal">
     <h2>Skills</h2>
-    <div class="skills-container">
-        <div class="skills-group">
-            <div class="skills-icons">
-                <div class="skill-box" data-name="Python">
-                    <img src="{{ '/assets/icons/python-svgrepo-com.svg' | relative_url }}" alt="Python">
-                    <div class="skill-tooltip">Python</div>
-                </div>
-                <div class="skill-box" data-name="Java">
-                    <img src="{{ '/assets/icons/java-svgrepo-com.svg' | relative_url }}" alt="Java">
-                    <div class="skill-tooltip">Java</div>
-                </div>
-                <div class="skill-box" data-name="FastAPI">
-                    <img src="{{ '/assets/icons/FastAPI-Icon.svg' | relative_url }}" alt="FastAPI">
-                    <div class="skill-tooltip">FastAPI</div>
-                </div>
-                <div class="skill-box" data-name="Spark">
-                    <img src="{{ '/assets/icons/Apache-Spark-Icon.svg' | relative_url }}" alt="Spark">
-                    <div class="skill-tooltip">Spark</div>
-                </div>
-                <div class="skill-box" data-name="Docker">
-                    <img src="{{ '/assets/icons/docker-svgrepo-com.svg' | relative_url }}" alt="Docker">
-                    <div class="skill-tooltip">Docker</div>
-                </div>
-                <div class="skill-box" data-name="Hugging Face">
-                    <img src="{{ '/assets/icons/huggingface-color.svg' | relative_url }}" alt="Hugging Face">
-                    <div class="skill-tooltip">Hugging Face</div>
-                </div>
-                <div class="skill-box" data-name="MySQL">
-                    <img src="{{ '/assets/icons/mysql-svgrepo-com.svg' | relative_url }}" alt="MySQL">
-                    <div class="skill-tooltip">SQL</div>
-                </div>
-                <div class="skill-box" data-name="Linux">
-                    <img src="{{ '/assets/icons/linux-svgrepo-com.svg' | relative_url }}" alt="Linux">
-                    <div class="skill-tooltip">Linux</div>
-                </div>
-                <div class="skill-box" data-name="Git">
-                    <img src="{{ '/assets/icons/Git-Icon.svg' | relative_url }}" alt="Git">
-                    <div class="skill-tooltip">Git</div>
-                </div>
-            </div>
+    <div class="skills-grid" translate="no">
+        <div class="skills-card">
+            <h3>Languages</h3>
+            <ul class="skill-tags">
+                <li>Python</li>
+                <li>Java</li>
+                <li>SQL</li>
+                <li>C</li>
+            </ul>
+        </div>
+        <div class="skills-card">
+            <h3>Data Engineering</h3>
+            <ul class="skill-tags">
+                <li>PySpark</li>
+                <li>Pandas</li>
+                <li>NumPy</li>
+                <li>MySQL</li>
+                <li>Data Analysis</li>
+                <li>Matplotlib</li>
+                <li>Seaborn</li>
+                <li>Power BI</li>
+            </ul>
+        </div>
+        <div class="skills-card">
+            <h3>AI / ML</h3>
+            <ul class="skill-tags">
+                <li>Machine Learning</li>
+                <li>Neural Networks (CNN)</li>
+                <li>TensorFlow</li>
+                <li>Hugging Face</li>
+                <li>Agentic AI</li>
+                <li>LLMs</li>
+                <li>OpenAI API</li>
+                <li>Ollama</li>
+            </ul>
+        </div>
+        <div class="skills-card">
+            <h3>Backend &amp; Tools</h3>
+            <ul class="skill-tags">
+                <li>FastAPI</li>
+                <li>Docker</li>
+                <li>Linux</li>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>GitLab</li>
+            </ul>
         </div>
     </div>
 </section>
@@ -435,16 +441,6 @@ a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
 .tech-stack { font-size: 0.85rem; color: var(--secondary-text); font-weight: 600; margin: 0 0 0.75rem 0 !important; }
 .private-badge { display: inline-block; margin-top: 0.75rem; padding: 0.25rem 0.7rem; font-size: 0.78rem; font-weight: 600; color: var(--secondary-text); background: transparent; border: 1px solid var(--card-border); border-radius: 20px; }
 
-.skills-section h2 { margin: 3rem 0 1rem 0; text-align: left; color: var(--heading-color); }
-.skills-container { display: flex; justify-content: center; }
-.skills-group { width: 100%; max-width: 900px; }
-.skills-icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; justify-items: center; }
-.skill-box { width: 140px; height: 140px; background: linear-gradient(135deg, var(--card-bg), transparent); border: 1px solid var(--card-border); border-radius: 24px; display: flex; align-items: center; justify-content: center; position: relative; transition: all 0.3s ease; cursor: pointer; }
-.skill-box:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); border-color: var(--brand-color); }
-.skill-box img { width: 70px; height: 70px; transition: all 0.3s ease; filter: grayscale(0.2); }
-.skill-box:hover img { transform: scale(1.1); filter: grayscale(0); }
-.skill-tooltip { position: absolute; top: -20px; background: var(--card-bg); color: var(--primary-text); padding: 6px 12px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; opacity: 0; visibility: hidden; transition: all 0.3s ease; border: 1px solid var(--card-border); box-shadow: 0 6px 20px rgba(0,0,0,0.15); z-index: 10; }
-.skill-box:hover .skill-tooltip { opacity: 1; visibility: visible; top: -30px; }
 
 .work-experience-section, .volunteer-section { margin: 4rem 0; }
 .work-experience-section > h2, .volunteer-section > h2 { color: var(--heading-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
@@ -454,6 +450,14 @@ a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
 .job-header, .volunteer-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
 .job-meta, .volunteer-meta { text-align: right; }
 .company, .organization { color: var(--brand-color); font-weight: 600; margin-bottom: 0.5rem; }
+.skills-section h2 { margin: 3rem 0 1rem 0; text-align: left; color: var(--heading-color); }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.skills-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.25rem 1.5rem; transition: all 0.3s ease; }
+.skills-card:hover { border-color: var(--brand-color); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+.skills-card h3 { margin: 0 0 0.8rem 0; font-size: 1.05rem; color: var(--brand-color); }
+.skill-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-tags li { margin: 0; padding: 0.3rem 0.8rem; font-size: 0.9rem; line-height: 1.4; color: var(--primary-text); background: #ffffff; border: 1px solid var(--card-border); border-radius: 999px; }
+html[data-theme="dark"] .skill-tags li { background: #1f242a; }
 .job-date, .volunteer-date { color: var(--secondary-text); font-style: italic; font-size: 0.9rem; }
 .course-item { margin-bottom: 0.8rem; }
 .course-name { font-weight: 600; color: var(--primary-text); }
@@ -553,9 +557,8 @@ a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
   .hero-actions { justify-content: center; }
   .project-grid { grid-template-columns: 1fr; gap: 1rem; }
   .custom-project-card, .custom-education-item { padding: 1.2rem; margin-bottom: 1.2rem; }
-  .skills-icons { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-  .skill-box { width: 110px; height: 110px; }
-  .skill-box img { width: 55px; height: 55px; }
+  .skills-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .skills-card { padding: 1.1rem 1.2rem; }
   .job-header, .volunteer-header { flex-direction: column; gap: 0.3rem; }
   .job-meta, .volunteer-meta { text-align: left; }
 
@@ -569,9 +572,6 @@ a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
   .avatar { width: 120px; height: 120px; }
   .hero-text h1 { font-size: 1.8rem; }
   .subtitle { font-size: 1rem; }
-  .skills-icons { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .skill-box { width: 95px; height: 95px; }
-  .skill-box img { width: 48px; height: 48px; }
 }
 </style>
 
