@@ -85,26 +85,26 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --page-bg: #2b5273;
+  --page-bg: #122238;
   --header-bg: #1d3557;
   --header-text: #f1faee;
   --heading-color: #f1faee;
-  --primary-text: #f1faee;
-  --secondary-text: #a8dadc;
+  --primary-text: #dfeae6;
+  --secondary-text: #a9bccd;
   --brand-color: #a8dadc;
   --link-color: #a8dadc;
-  --button-bg: #a8dadc;
-  --button-text: #122238;
-  --line-color: #53748c;
+  --button-bg: #d62c3a;
+  --button-text: #ffffff;
+  --line-color: #37618a;
   --sign-color: #f1faee;
   --shadow-color: #{"rgba(0, 0, 0, 0.35)"};
 
   --card-bg: #1d3557;
   --card-heading: #f1faee;
-  --card-text: #f1faee;
-  --card-muted: #a8dadc;
+  --card-text: #dfeae6;
+  --card-muted: #a9bccd;
   --card-accent: #a8dadc;
-  --card-line: #475c75;
+  --card-line: #37618a;
 }
 body {
   --card-border: var(--line-color);
