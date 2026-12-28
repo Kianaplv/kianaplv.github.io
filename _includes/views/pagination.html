@@ -10,6 +10,9 @@
 
 {%- if paginator.posts.size > 0 -%}
 <div class="pagination">
+  {%- if paginator == site -%}
+  <h2 class="home-posts-title">Posts</h2>
+  {%- endif -%}
   <!-- Post list links -->
   <ul class="post-list {{ image_style }}">
     {%- if paginator == site -%}
