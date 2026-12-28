@@ -9,8 +9,7 @@
 {%- assign image_style = return | append: '-image-style' -%}
 
 {%- if paginator.posts.size > 0 -%}
-<section id="posts" class="home-section pagination">
-  {%- if paginator == site -%}<h2>Latest Posts</h2>{%- endif -%}
+<div class="pagination">
   <!-- Post list links -->
   <ul class="post-list {{ image_style }}">
     {%- if paginator == site -%}
@@ -54,12 +53,12 @@
   </ul>
 
   {%- if paginator == site -%}
-  <p class="home-all-posts"><a href="{{ '/blog/' | relative_url }}">See all posts</a></p>
+  <p class="home-all-posts"><a href="{{ '/blog/' | relative_url }}">See all posts &rarr;</a></p>
   {%- endif -%}
 
   <!-- Pagination links -->
   {%- if paginator != site and paginator.posts.size < site.posts.size -%}
     {%- include views/paginator.html -%}
   {%- endif -%}
-</section>
+</div>
 {%- endif -%}

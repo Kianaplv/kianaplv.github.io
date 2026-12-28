@@ -5,24 +5,7 @@ nav_title: Home
 description: "Kiana Pahlevan is a Data Engineer and Computer Science student at Amirkabir University of Technology, working with Python, FastAPI, data pipelines and LLMs."
 ---
 
-<div class="hero">
-  <div class="hero-text">
-    <h1>Kiana Pahlevan</h1>
-    <p class="subtitle"><span>Data Engineer</span> <span class="sep">|</span> <span>Computer Science Student</span></p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="/assets/Kiana_Pahlevan_cv.pdf" download>Download CV</a>
-      <div class="hero-links">
-        <a class="hero-link" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" aria-label="GitHub">{% include icon.html name="github" %}<span>GitHub</span></a>
-        <a class="hero-link" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener" aria-label="LinkedIn">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a>
-        <a class="hero-link" href="mailto:{{ site.email }}" aria-label="Email">{% include icon.html name="email" %}<span>Email</span></a>
-      </div>
-    </div>
-  </div>
-  <img src="/assets/images/avatar.png" alt="Pixel-art portrait of Kiana Pahlevan" class="avatar" width="190" height="190">
-</div>
-
-<!-- The avatar stands on the top line of this menu. It sticks to the top while scrolling. -->
-<nav class="section-nav" aria-label="Sections">
+<nav class="section-nav">
   <a href="#about">About</a>
   <a href="#education">Education</a>
   <a href="#skills">Skills</a>
@@ -32,430 +15,653 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
   <a href="#volunteer">Volunteer</a>
   <a href="#languages">Languages</a>
   <a href="{{ '/blog/' | relative_url }}">Blog</a>
+  <a href="/assets/Kiana_Pahlevan_cv.pdf" class="btn-primary nav-cv-btn" download>Download CV</a>
 </nav>
 
-<section id="about" class="home-section about">
+<div class="hero-section">
+  <div class="hero-content">
+    <img src="/assets/images/avatar.png" alt="Kiana Pahlevan" class="avatar">
+    <div class="hero-text">
+      <h1>Kiana Pahlevan</h1>
+      <p class="subtitle">Data Engineer | Computer Science Student</p>
+      <div class="hero-actions">
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about" class="about-section">
   <h2>About Me</h2>
-  <p>Data Engineer and Computer Science student at Amirkabir University of Technology, working across data pipelines, backend APIs and LLM-based systems.</p>
-  <p>Experienced in building data processing pipelines with Python and PySpark, deploying backend services with FastAPI and Docker, and developing RAG and agent-based applications on both local and hosted models.</p>
-  <p>Away from work, I love movies, cooking and fashion.</p>
+  <p>
+    Data Engineer and Computer Science student at Amirkabir University of Technology, working across data pipelines, backend APIs and LLM-based systems.
+    <br><br>
+    Experienced in building data processing pipelines with Python and PySpark, deploying backend services with FastAPI and Docker, and developing RAG and agent-based applications on both local and hosted models.
+    <br><br>
+    Away from work, I love movies, cooking and fashion.
+  </p>
 </section>
 
-{% comment %}
-  Every dated item (education, jobs, volunteering) uses the same block:
-  the date in the left column, everything else on the right.
-{% endcomment %}
-<section id="education" class="home-section">
-  <h2>Education</h2>
-
-  <div class="entry">
-    <div class="entry-date">2023 - Present</div>
-    <div class="entry-body">
-      <h3>B.Sc. Computer Science</h3>
-      <p class="entry-org">Amirkabir University of Technology</p>
-      <p class="entry-note">GPA: 18.1/20 | Tehran, Iran</p>
+<section id="education" class="education-overview reveal">
+    <h2>Education</h2>
+    <div class="custom-education-item">
+        <h3>B.Sc. Computer Science</h3>
+        <p><strong>Amirkabir University of Technology</strong> | 2023 - Present</p>
+        <p>GPA: 18.1/20 | Tehran, Iran</p>
     </div>
-  </div>
-
-  <div class="entry">
-    <div class="entry-date">2020 - 2023</div>
-    <div class="entry-body">
-      <h3>High School Diploma in Mathematics and Physics</h3>
-      <p class="entry-org">National Organization for Development of Exceptional Talents (NODET)</p>
-      <p class="entry-note">GPA: 19.51/20 | Tehran, Iran</p>
+    <div class="custom-education-item">
+        <h3>High School Diploma in Mathematics and Physics</h3>
+        <p><strong>National Organization for Development of Exceptional Talents (NODET)</strong> | 2020 - 2023</p>
+        <p>GPA: 19.51/20 | Tehran, Iran</p>
     </div>
-  </div>
 </section>
 
-<section id="skills" class="home-section">
-  <h2>Skills</h2>
-  <div translate="no">
-    <div class="entry">
-      <h3 class="entry-label">Languages</h3>
-      <ul class="tags">
-        <li>Python</li>
-        <li>Java</li>
-        <li>SQL</li>
-        <li>C</li>
-      </ul>
+<section id="skills" class="skills-section reveal">
+    <h2>Skills</h2>
+    <div class="skills-grid" translate="no">
+        <div class="skills-card">
+            <h3>Languages</h3>
+            <ul class="skill-tags">
+                <li>Python</li>
+                <li>Java</li>
+                <li>SQL</li>
+                <li>C</li>
+            </ul>
+        </div>
+        <div class="skills-card">
+            <h3>Data Engineering</h3>
+            <ul class="skill-tags">
+                <li>PySpark</li>
+                <li>Pandas</li>
+                <li>NumPy</li>
+                <li>MySQL</li>
+                <li>Data Analysis</li>
+                <li>Matplotlib</li>
+                <li>Seaborn</li>
+                <li>Power BI</li>
+            </ul>
+        </div>
+        <div class="skills-card">
+            <h3>AI / ML</h3>
+            <ul class="skill-tags">
+                <li>Machine Learning</li>
+                <li>Neural Networks (CNN)</li>
+                <li>TensorFlow</li>
+                <li>Hugging Face</li>
+                <li>Agentic AI</li>
+                <li>LLMs</li>
+                <li>OpenAI API</li>
+                <li>Ollama</li>
+            </ul>
+        </div>
+        <div class="skills-card">
+            <h3>Backend &amp; Tools</h3>
+            <ul class="skill-tags">
+                <li>FastAPI</li>
+                <li>Docker</li>
+                <li>Linux</li>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>GitLab</li>
+            </ul>
+        </div>
     </div>
-    <div class="entry">
-      <h3 class="entry-label">Data Engineering</h3>
-      <ul class="tags">
-        <li>PySpark</li>
-        <li>Pandas</li>
-        <li>NumPy</li>
-        <li>MySQL</li>
-        <li>Data Analysis</li>
-        <li>Matplotlib</li>
-        <li>Seaborn</li>
-        <li>Power BI</li>
-      </ul>
-    </div>
-    <div class="entry">
-      <h3 class="entry-label">AI / ML</h3>
-      <ul class="tags">
-        <li>Machine Learning</li>
-        <li>Neural Networks (CNN)</li>
-        <li>TensorFlow</li>
-        <li>Hugging Face</li>
-        <li>Agentic AI</li>
-        <li>LLMs</li>
-        <li>OpenAI API</li>
-        <li>Ollama</li>
-      </ul>
-    </div>
-    <div class="entry">
-      <h3 class="entry-label">Backend &amp; Tools</h3>
-      <ul class="tags">
-        <li>FastAPI</li>
-        <li>Docker</li>
-        <li>Linux</li>
-        <li>Git</li>
-        <li>GitHub</li>
-        <li>GitLab</li>
-      </ul>
-    </div>
-  </div>
 </section>
 
-<section id="experience" class="home-section">
+<!-- Work Experience Section -->
+<div id="experience" class="work-experience-section reveal">
   <h2>Work Experience</h2>
 
-  <div class="entry">
-    <div class="entry-date">Dec 2026 - Present</div>
-    <div class="entry-body">
-      <h3>Data Engineer</h3>
-      <p class="entry-org" translate="no">Jabama</p>
-      <ul>
-        <li>Building data pipelines at Jabama, part of Alibaba Travels Co., a leading online platform for booking non-hotel accommodations in Iran</li>
-      </ul>
+  <div class="custom-job-item">
+    <div class="job-header">
+      <div>
+        <h3>Data Engineer</h3>
+        <div class="company" translate="no">Jabama</div>
+      </div>
+      <div class="job-meta">
+        <div class="job-date">Dec 2026 - Present</div>
+      </div>
     </div>
+    <ul>
+      <li>Building data pipelines at Jabama, part of Alibaba Travels Co., a leading online platform for booking non-hotel accommodations in Iran</li>
+    </ul>
   </div>
 
-  <div class="entry">
-    <div class="entry-date">Sep 2025 - Dec 2026</div>
-    <div class="entry-body">
-      <h3>AI Engineer</h3>
-      <p class="entry-org" translate="no">HezarGozar</p>
-      <ul>
-        <li>Built data processing pipelines with Pandas and PySpark to clean, transform and prepare 4+ GB of data for analysis and reporting</li>
-        <li>Developed ZhaavSAS, an offline RAG-based smart assistant that runs on locally hosted LLMs</li>
-        <li>Engineered LLM-based agentic workflows with tool calling, memory and multi-agent orchestration</li>
-        <li>Designed and deployed RESTful backend APIs and automation services with Python and FastAPI</li>
-        <li>Containerized services with Docker and deployed them on Linux servers</li>
-      </ul>
+  <div class="custom-job-item">
+    <div class="job-header">
+      <div>
+        <h3>AI Engineer</h3>
+        <div class="company" translate="no">HezarGozar</div>
+      </div>
+      <div class="job-meta">
+        <div class="job-date">Sep 2025 - Dec 2026</div>
+      </div>
     </div>
+    <ul>
+      <li>Built data processing pipelines with Pandas and PySpark to clean, transform and prepare 4+ GB of data for analysis and reporting</li>
+      <li>Developed ZhaavSAS, an offline RAG-based smart assistant that runs on locally hosted LLMs</li>
+      <li>Engineered LLM-based agentic workflows with tool calling, memory and multi-agent orchestration</li>
+      <li>Designed and deployed RESTful backend APIs and automation services with Python and FastAPI</li>
+      <li>Containerized services with Docker and deployed them on Linux servers</li>
+    </ul>
   </div>
 
-  <div class="entry">
-    <div class="entry-date">Spring 2026</div>
-    <div class="entry-body">
-      <h3>Supervisor Teaching Assistant</h3>
-      <p class="entry-org">Advanced Programming &amp; Workshop · Dr. Rouhollah Ahmadian — Amirkabir University of Technology</p>
-      <ul>
-        <li>Led and supervised a team of 26 teaching assistants serving 90+ students</li>
-        <li>Recruited the TA team end-to-end: reviewed candidates, conducted interviews, and assigned roles</li>
-        <li>Owned the workshop curriculum — designed lesson plans, coding assignments, and quality standards for course documentation</li>
-        <li>Delegated and monitored TA responsibilities, oversaw grading quality, and ensured consistent, high-quality student feedback</li>
-      </ul>
+  <div class="custom-job-item">
+    <div class="job-header">
+      <div>
+        <h3>Supervisor Teaching Assistant</h3>
+        <div class="company">Advanced Programming &amp; Workshop · Dr. Rouhollah Ahmadian — Amirkabir University of Technology</div>
+      </div>
+      <div class="job-meta">
+        <div class="job-date">Spring 2026</div>
+      </div>
     </div>
+    <ul>
+      <li>Led and supervised a team of 26 teaching assistants serving 90+ students</li>
+      <li>Recruited the TA team end-to-end: reviewed candidates, conducted interviews, and assigned roles</li>
+      <li>Owned the workshop curriculum — designed lesson plans, coding assignments, and quality standards for course documentation</li>
+      <li>Delegated and monitored TA responsibilities, oversaw grading quality, and ensured consistent, high-quality student feedback</li>
+    </ul>
   </div>
 
-  <div class="entry">
-    <div class="entry-date">2025 - 2026</div>
-    <div class="entry-body">
-      <h3>Undergraduate Teaching Assistant</h3>
-      <p class="entry-org">Amirkabir University of Technology</p>
-      <ul class="courses">
-        <li><strong>Compiler</strong> <span>for Dr. M.Hassan Shirali-Shahreza (Fall 2026)</span></li>
-        <li><strong>Advanced Programming and Workshop</strong> <span>for Dr. Rouhollah Ahmadian (Fall 2025)</span></li>
-        <li><strong>Data Structures and Algorithms</strong> <span>for Dr. Mahsa Saadat (Fall 2025)</span></li>
-        <li><strong>Advanced Programming and Workshop</strong> <span>for Dr. Mehdi Ghatee (Spring 2025)</span></li>
-      </ul>
+  <div class="custom-job-item">
+    <div class="job-header">
+      <div>
+        <h3>Undergraduate Teaching Assistant</h3>
+        <div class="company">Amirkabir University of Technology</div>
+      </div>
+    </div>
+    <div class="course-item">
+      <span class="course-name">Compiler</span>
+      <span class="instructor">for Dr. M.Hassan Shirali-Shahreza (Fall 2026)</span>
+    </div>
+    <div class="course-item">
+      <span class="course-name">Advanced Programming and Workshop</span>
+      <span class="instructor">for Dr. Rouhollah Ahmadian (Fall 2025)</span>
+    </div>
+    <div class="course-item">
+      <span class="course-name">Data Structures and Algorithms</span>
+      <span class="instructor">for Dr. Mahsa Saadat (Fall 2025)</span>
+    </div>
+    <div class="course-item">
+      <span class="course-name">Advanced Programming and Workshop</span>
+      <span class="instructor">for Dr. Mehdi Ghatee (Spring 2025)</span>
     </div>
   </div>
+</div>
+
+<section id="projects" class="featured-projects reveal">
+    <h2>Projects</h2>
+
+    <div class="project-grid">
+        <div class="custom-project-card">
+            <h3>ZhaavSAS</h3>
+            <p class="tech-stack" translate="no">Python · RAG · Local LLMs · Ollama</p>
+            <ul>
+                <li>Built an offline smart assistant based on retrieval-augmented generation (RAG)</li>
+                <li>Runs entirely on locally hosted LLMs, so no data has to leave the organization</li>
+            </ul>
+            <div class="project-footer"><span class="private-badge">Work project · Private</span></div>
+        </div>
+
+        <div class="custom-project-card">
+            <h3>Multi-Agent AI Workflow</h3>
+            <p class="tech-stack" translate="no">OpenAI API · Ollama · Llama · Qwen · RAG</p>
+            <ul>
+                <li>Designed a modular multi-agent system architecture with role-based agent specialization</li>
+                <li>Integrated OpenAI APIs and locally hosted LLMs (Llama, Qwen via Ollama) for flexible inference</li>
+                <li>Implemented a tool-calling framework enabling agents to interact with external APIs and data sources</li>
+            </ul>
+            <div class="project-footer"><span class="private-badge">Work project · Private</span></div>
+        </div>
+
+        <div class="custom-project-card">
+            <h3>B-Minor Compiler</h3>
+            <p class="tech-stack" translate="no">C++17 · Compiler Design</p>
+            <ul>
+                <li>Implemented a compiler front-end for the B-Minor language: lexer, LL(1) parser and abstract syntax tree (AST)</li>
+                <li>Added error recovery so the parser keeps going and reports several syntax errors in one run</li>
+                <li>Built a syntax highlighter on top of the lexer</li>
+            </ul>
+            <div class="project-footer"><a class="project-link" href="https://github.com/Kianaplv/bminor-compiler" target="_blank" rel="noopener">{% include icon.html name="github" %} View on GitHub</a></div>
+        </div>
+
+        <div class="custom-project-card">
+            <h3>Diabetes ML Pipeline</h3>
+            <p class="tech-stack" translate="no">Python · scikit-learn · Pandas · PCA</p>
+            <ul>
+                <li>Built an end-to-end machine learning pipeline to predict diabetes from a structured medical dataset</li>
+                <li>Applied scaling, encoding, feature selection and PCA inside scikit-learn Pipelines to avoid data leakage</li>
+                <li>Compared Logistic Regression, Random Forest, Gradient Boosting and SVM using GridSearchCV and multiple metrics (F1, ROC-AUC)</li>
+            </ul>
+            <div class="project-footer"><a class="project-link" href="https://github.com/Kianaplv/diabetes-ml-pipeline" target="_blank" rel="noopener">{% include icon.html name="github" %} View on GitHub</a></div>
+        </div>
+    </div>
 </section>
 
-<section id="projects" class="home-section">
-  <h2>Projects</h2>
+<!-- Certificates Section (چیدمان ۲×۲، دکمه پیش‌نمایش داخل بدنه) -->
+<section id="certificates" class="certificates-section reveal">
+    <h2>Certificates</h2>
+    <div class="cert-grid">
 
-  <div class="card-grid">
-    <div class="card">
-      <h3>ZhaavSAS</h3>
-      <p class="tech-stack" translate="no">Python · RAG · Local LLMs · Ollama</p>
-      <ul>
-        <li>Built an offline smart assistant based on retrieval-augmented generation (RAG)</li>
-        <li>Runs entirely on locally hosted LLMs, so no data has to leave the organization</li>
-      </ul>
-      <div class="card-footer"><span class="card-status">Work project · Private</span></div>
-    </div>
+        <div class="custom-cert-item">
+            <div class="cert-body">
+                <h3>Data Analysis</h3>
+                <p class="cert-issuer">Tehran Institute of Technology <span class="cert-date">· 2025</span></p>
+                <p class="cert-desc">Completed with distinction (98/100). Worked with real-world datasets covering data cleaning, analysis, and visualization using Python.</p>
+                <button class="cert-preview-btn">🖼️ Preview Certificate</button>
+                <div class="cert-image-wrapper" style="display: none;">
+                    <img src="{{ '/assets/certificates/previews/data-analysis.webp' | relative_url }}" alt="Data Analysis Certificate" class="cert-image" loading="lazy" decoding="async">
+                </div>
+                <a href="{{ '/assets/certificates/data-analysis.jpeg' | relative_url }}" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
+            </div>
+        </div>
 
-    <div class="card">
-      <h3>Multi-Agent AI Workflow</h3>
-      <p class="tech-stack" translate="no">OpenAI API · Ollama · Llama · Qwen · RAG</p>
-      <ul>
-        <li>Designed a modular multi-agent system architecture with role-based agent specialization</li>
-        <li>Integrated OpenAI APIs and locally hosted LLMs (Llama, Qwen via Ollama) for flexible inference</li>
-        <li>Implemented a tool-calling framework enabling agents to interact with external APIs and data sources</li>
-      </ul>
-      <div class="card-footer"><span class="card-status">Work project · Private</span></div>
-    </div>
+        <div class="custom-cert-item">
+            <div class="cert-body">
+                <h3>Machine Learning</h3>
+                <p class="cert-issuer">Tehran Institute of Technology <span class="cert-date">· 2025</span></p>
+                <p class="cert-desc">Completed with distinction (98/100). Hands-on work with neural networks and machine learning models in Python.</p>
+                <button class="cert-preview-btn">🖼️ Preview Certificate</button>
+                <div class="cert-image-wrapper" style="display: none;">
+                    <img src="{{ '/assets/certificates/previews/machine-learning.webp' | relative_url }}" alt="Machine Learning Certificate" class="cert-image" loading="lazy" decoding="async">
+                </div>
+                <a href="{{ '/assets/certificates/machine-learning.jpeg' | relative_url }}" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
+            </div>
+        </div>
 
-    <div class="card">
-      <h3>B-Minor Compiler</h3>
-      <p class="tech-stack" translate="no">C++17 · Compiler Design</p>
-      <ul>
-        <li>Implemented a compiler front-end for the B-Minor language: lexer, LL(1) parser and abstract syntax tree (AST)</li>
-        <li>Added error recovery so the parser keeps going and reports several syntax errors in one run</li>
-        <li>Built a syntax highlighter on top of the lexer</li>
-      </ul>
-      <div class="card-footer"><a class="card-link" href="https://github.com/Kianaplv/bminor-compiler" target="_blank" rel="noopener">{% include icon.html name="github" %} View on GitHub</a></div>
-    </div>
+        <div class="custom-cert-item">
+            <div class="cert-body">
+                <h3>Task-Oriented Course in Version Control with Git</h3>
+                <p class="cert-issuer">Quera College <span class="cert-date">· 2025</span></p>
+                <p class="cert-desc">Hands-on, task-based course covering branching, merging, rebasing and team workflows with Git.</p>
+                <button class="cert-preview-btn">🖼️ Preview Certificate</button>
+                <div class="cert-image-wrapper" style="display: none;">
+                    <img src="{{ '/assets/certificates/previews/git.webp' | relative_url }}" alt="Version Control with Git Certificate" class="cert-image" loading="lazy" decoding="async">
+                </div>
+                <a href="https://quera.org/certificate/sC0QtitQ/" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
+            </div>
+        </div>
 
-    <div class="card">
-      <h3>Diabetes ML Pipeline</h3>
-      <p class="tech-stack" translate="no">Python · scikit-learn · Pandas · PCA</p>
-      <ul>
-        <li>Built an end-to-end machine learning pipeline to predict diabetes from a structured medical dataset</li>
-        <li>Applied scaling, encoding, feature selection and PCA inside scikit-learn Pipelines to avoid data leakage</li>
-        <li>Compared Logistic Regression, Random Forest, Gradient Boosting and SVM using GridSearchCV and multiple metrics (F1, ROC-AUC)</li>
-      </ul>
-      <div class="card-footer"><a class="card-link" href="https://github.com/Kianaplv/diabetes-ml-pipeline" target="_blank" rel="noopener">{% include icon.html name="github" %} View on GitHub</a></div>
+        <div class="custom-cert-item">
+            <div class="cert-body">
+                <h3>Advanced Algorithmic Thinking and Data Structures</h3>
+                <p class="cert-issuer">Quera College <span class="cert-date">· 2024</span></p>
+                <p class="cert-desc">Problem-solving course on advanced data structures and algorithm design.</p>
+                <button class="cert-preview-btn">🖼️ Preview Certificate</button>
+                <div class="cert-image-wrapper" style="display: none;">
+                    <img src="{{ '/assets/certificates/previews/data-structures.webp' | relative_url }}" alt="Data Structures Certificate" class="cert-image" loading="lazy" decoding="async">
+                </div>
+                <a href="https://quera.org/certificate/GS3XJhAv/" target="_blank" rel="noopener" class="cert-link"> Show Credential</a>
+            </div>
+        </div>
+
     </div>
-  </div>
 </section>
 
-<section id="certificates" class="home-section">
-  <h2>Certificates</h2>
-
-  <div class="card-grid">
-    <div class="card cert">
-      <h3>Data Analysis</h3>
-      <p class="cert-issuer">Tehran Institute of Technology <span class="cert-date">· 2025</span></p>
-      <p class="cert-desc">Completed with distinction (98/100). Worked with real-world datasets covering data cleaning, analysis, and visualization using Python.</p>
-      <div class="cert-image-wrapper" hidden>
-        <img src="{{ '/assets/certificates/previews/data-analysis.webp' | relative_url }}" alt="Data Analysis Certificate" class="cert-image" width="1000" height="707" loading="lazy" decoding="async">
-      </div>
-      <div class="card-footer">
-        <button type="button" class="cert-preview-btn" aria-expanded="false">Preview Certificate</button>
-        <a href="{{ '/assets/certificates/data-analysis.jpeg' | relative_url }}" target="_blank" rel="noopener" class="card-link">Show Credential</a>
-      </div>
-    </div>
-
-    <div class="card cert">
-      <h3>Machine Learning</h3>
-      <p class="cert-issuer">Tehran Institute of Technology <span class="cert-date">· 2025</span></p>
-      <p class="cert-desc">Completed with distinction (98/100). Hands-on work with neural networks and machine learning models in Python.</p>
-      <div class="cert-image-wrapper" hidden>
-        <img src="{{ '/assets/certificates/previews/machine-learning.webp' | relative_url }}" alt="Machine Learning Certificate" class="cert-image" width="1000" height="707" loading="lazy" decoding="async">
-      </div>
-      <div class="card-footer">
-        <button type="button" class="cert-preview-btn" aria-expanded="false">Preview Certificate</button>
-        <a href="{{ '/assets/certificates/machine-learning.jpeg' | relative_url }}" target="_blank" rel="noopener" class="card-link">Show Credential</a>
-      </div>
-    </div>
-
-    <div class="card cert">
-      <h3>Task-Oriented Course in Version Control with Git</h3>
-      <p class="cert-issuer">Quera College <span class="cert-date">· 2025</span></p>
-      <p class="cert-desc">Hands-on, task-based course covering branching, merging, rebasing and team workflows with Git.</p>
-      <div class="cert-image-wrapper" hidden>
-        <img src="{{ '/assets/certificates/previews/git.webp' | relative_url }}" alt="Version Control with Git Certificate" class="cert-image" width="1000" height="707" loading="lazy" decoding="async">
-      </div>
-      <div class="card-footer">
-        <button type="button" class="cert-preview-btn" aria-expanded="false">Preview Certificate</button>
-        <a href="https://quera.org/certificate/sC0QtitQ/" target="_blank" rel="noopener" class="card-link">Show Credential</a>
-      </div>
-    </div>
-
-    <div class="card cert">
-      <h3>Advanced Algorithmic Thinking and Data Structures</h3>
-      <p class="cert-issuer">Quera College <span class="cert-date">· 2024</span></p>
-      <p class="cert-desc">Problem-solving course on advanced data structures and algorithm design.</p>
-      <div class="cert-image-wrapper" hidden>
-        <img src="{{ '/assets/certificates/previews/data-structures.webp' | relative_url }}" alt="Data Structures Certificate" class="cert-image" width="1000" height="707" loading="lazy" decoding="async">
-      </div>
-      <div class="card-footer">
-        <button type="button" class="cert-preview-btn" aria-expanded="false">Preview Certificate</button>
-        <a href="https://quera.org/certificate/GS3XJhAv/" target="_blank" rel="noopener" class="card-link">Show Credential</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="volunteer" class="home-section">
+<!-- Volunteer Experience Section -->
+<div id="volunteer" class="volunteer-section reveal">
   <h2>Volunteer Experience</h2>
 
-  <div class="entry">
-    <div class="entry-date">2025</div>
-    <div class="entry-body">
-      <h3>Procurement Volunteer — DAI Day 2025</h3>
-      <p class="entry-org">Amirkabir University of Technology</p>
-      <ul>
-        <li>Handled procurement and coordination tasks for <a href="https://dai-day.aut.ac.ir/" target="_blank" rel="noopener">DAI Day 2025</a>, an AI-focused event at AUT</li>
-        <li>Engaged with students and professionals interested in artificial intelligence and emerging technologies</li>
-      </ul>
+  <div class="custom-volunteer-item">
+    <div class="volunteer-header">
+      <div>
+        <h3>Procurement Volunteer — DAI Day 2025</h3>
+        <div class="organization">Amirkabir University of Technology</div>
+      </div>
+      <div class="volunteer-meta">
+        <div class="volunteer-date">2025</div>
+      </div>
     </div>
+    <ul>
+      <li>Handled procurement and coordination tasks for <a href="https://dai-day.aut.ac.ir/" target="_blank" rel="noopener">DAI Day 2025</a>, an AI-focused event at AUT</li>
+      <li>Engaged with students and professionals interested in artificial intelligence and emerging technologies</li>
+    </ul>
   </div>
 
-  <div class="entry">
-    <div class="entry-date">2024</div>
-    <div class="entry-body">
-      <h3>Game Coordination Volunteer — Khayyam Turing 2024</h3>
-      <p class="entry-org">Amirkabir University of Technology</p>
-      <ul>
-        <li>Coordinated interactive games and competitions at Khayyam Turing 2024, a mathematics and computer science event at AUT</li>
-        <li>Supported activity management across campus to create an engaging experience for participants</li>
-      </ul>
+  <div class="custom-volunteer-item">
+    <div class="volunteer-header">
+      <div>
+        <h3>Game Coordination Volunteer — Khayyam Turing 2024</h3>
+        <div class="organization">Amirkabir University of Technology</div>
+      </div>
+      <div class="volunteer-meta">
+        <div class="volunteer-date">2024</div>
+      </div>
     </div>
+    <ul>
+      <li>Coordinated interactive games and competitions at Khayyam Turing 2024, a mathematics and computer science event at AUT</li>
+      <li>Supported activity management across campus to create an engaging experience for participants</li>
+    </ul>
   </div>
-</section>
+</div>
 
-<section id="languages" class="home-section">
-  <h2>Languages</h2>
-  <div class="entry">
-    <h3 class="entry-label">English</h3>
-    <div>Full Professional Proficiency</div>
-  </div>
-  <div class="entry">
-    <h3 class="entry-label">Persian</h3>
-    <div>Native</div>
-  </div>
+<!-- Languages Section -->
+<section id="languages" class="languages-section reveal">
+    <h2>Languages</h2>
+    <div class="lang-grid">
+        <div class="custom-lang-item">
+            <span class="lang-name">English</span>
+            <span class="lang-level">Full Professional Proficiency</span>
+        </div>
+        <div class="custom-lang-item">
+            <span class="lang-name">Persian</span>
+            <span class="lang-level">Native</span>
+        </div>
+    </div>
 </section>
 
 <style>
-/* ---------- Top of the page ---------- */
-.hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-top: 1.5rem; }
-.hero-text { padding-bottom: 2.5rem; min-width: 0; }
-.hero h1 { margin: 0 0 0.4rem; font-size: 2.75rem; line-height: 1.1; letter-spacing: -0.025em; color: var(--heading-color); }
-.subtitle { margin: 0 0 1.6rem; font-size: 1.2rem; line-height: 1.45; color: var(--secondary-text); }
-.hero-actions, .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
-.btn-primary { padding: 0.6rem 1.25rem; border-radius: 8px; background: var(--brand-color); color: #fff; font-size: 0.95rem; font-weight: 600; transition: background-color 0.2s ease; }
-.btn-primary:hover { background: var(--brand-strong); text-decoration: none; }
-html[data-theme="dark"] .btn-primary { color: #1f242a; }
-.hero-link { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--primary-text); font-size: 0.95rem; font-weight: 500; }
-.hero-link:hover { color: var(--brand-color); text-decoration: none; }
-.hero-link .icon { font-size: 1.15rem; }
-/* the image has 18px of empty space under the shoes: pull it down so she stands on the line */
-.avatar { flex: none; width: 190px; height: 190px; margin-bottom: -18px; image-rendering: pixelated; pointer-events: none; }
-/* her hair and shoes are almost black: a thin light outline keeps them visible in dark mode */
-html[data-theme="dark"] .avatar { filter: drop-shadow(1px 0 0 #8b93a1) drop-shadow(-1px 0 0 #8b93a1) drop-shadow(0 1px 0 #8b93a1) drop-shadow(0 -1px 0 #8b93a1); }
+:root {
+  --light-primary-text: #2F3032;
+  --light-secondary-text: #5f6673;
+  --light-heading-color: #0B0D0F;
+  --light-brand-color: #5558ea;
+  --light-link-color: #5558ea;
+  --light-card-bg: #f3f4f6;
+  --light-card-border: #e2e4e8;
+  --light-signs: #727278;
 
-.section-nav { position: sticky; top: 0; z-index: 100; display: flex; gap: 1.6rem; margin-bottom: 3.5rem; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--card-border); background: var(--page-bg); overflow-x: auto; scrollbar-width: none; }
-.section-nav::-webkit-scrollbar { display: none; }
-.section-nav a { flex: none; padding: 0.85rem 0 0.7rem; border-bottom: 2px solid transparent; color: var(--secondary-text); font-size: 0.95rem; font-weight: 500; white-space: nowrap; }
-.section-nav a:hover { color: var(--heading-color); text-decoration: none; }
-.section-nav a[aria-current] { color: var(--brand-color); border-bottom-color: var(--brand-color); }
+  --dark-primary-text: #E7E9E9;
+  --dark-secondary-text: #9CA3AF;
+  --dark-heading-color: #74c0fc;
+  --dark-brand-color: #91a7ff;
+  --dark-link-color: #91a7ff;
+  --dark-card-bg: #323945;
+  --dark-card-border: #3a4150;
+  --dark-signs: #CDCDD0;
+}
 
-/* ---------- Sections ---------- */
-.home-section { margin-bottom: 4rem; scroll-margin-top: 5rem; color: var(--primary-text); font-size: 0.95rem; line-height: 1.65; }
-.home-section > h2 { margin: 0 0 1.1rem; font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.015em; color: var(--heading-color); }
-.home-section h3 { margin: 0; font-size: 1.05rem; line-height: 1.45; font-weight: 600; color: var(--heading-color); }
-.home-section p { margin: 0; }
-.home-section ul { margin: 0; padding-inline-start: 1.1rem; }
-.home-section li { margin: 0 0 0.35rem; }
-.home-section li::marker { color: var(--marker); }
-.home-section a { font-weight: 500; }
-.entry-body li a { text-decoration: underline; text-decoration-thickness: 1px; }
+:root {
+  --primary-text: var(--light-primary-text);
+  --secondary-text: var(--light-secondary-text);
+  --heading-color: var(--light-heading-color);
+  --brand-color: var(--light-brand-color);
+  --link-color: var(--light-link-color);
+  --card-bg: var(--light-card-bg);
+  --card-border: var(--light-card-border);
+  --sign-color: var(--light-signs);
+}
 
-.about p { max-width: 68ch; margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.7; }
-.about p:last-child { margin-bottom: 0; }
+[data-theme="dark"] {
+  --primary-text: var(--dark-primary-text);
+  --secondary-text: var(--dark-secondary-text);
+  --heading-color: var(--dark-heading-color);
+  --brand-color: var(--dark-brand-color);
+  --link-color: var(--dark-link-color);
+  --card-bg: var(--dark-card-bg);
+  --card-border: var(--dark-card-border);
+  --sign-color: var(--dark-signs);
+}
 
-/* date | content */
-.entry { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0 1.5rem; padding: 1.35rem 0; border-top: 1px solid var(--card-border); }
-.entry-date { color: var(--secondary-text); line-height: 1.6; font-variant-numeric: tabular-nums; }
-.entry-org { color: var(--secondary-text); font-weight: 500; }
-.entry-note { color: var(--secondary-text); }
-.entry-body ul { margin-top: 0.7rem; }
-.entry-body li:last-child { margin-bottom: 0; }
-.home-section .entry-label { font-size: 0.95rem; line-height: 1.9; }
-.courses span { color: var(--secondary-text); }
-.courses strong { font-weight: 600; }
+/* Sections fade in on scroll. Not used at the top of the page (name, About), so
+   that shows immediately. Without JavaScript everything is simply visible. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-.home-section .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; }
-.tags li { margin: 0; padding: 0.2rem 0.7rem; border-radius: 6px; background: var(--card-bg); font-size: 0.9rem; line-height: 1.55; }
+.section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.8rem 0;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--card-border);
+}
+.section-nav a {
+  color: var(--secondary-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.section-nav a:hover {
+  color: var(--brand-color);
+  text-decoration: none;
+}
+.nav-cv-btn {
+  margin-left: auto;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--brand-color);
+  color: #fff !important;
+  border: 1px solid var(--brand-color);
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.nav-cv-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+}
 
-/* ---------- Cards: projects and certificates ---------- */
-.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
-/* an open certificate shouldn't stretch the card next to it */
-.card-grid:has(.cert-image-wrapper:not([hidden])) { align-items: start; }
-.card { display: flex; flex-direction: column; padding: 1.4rem 1.5rem 1.25rem; border: 1px solid var(--card-border); border-radius: 10px; background: var(--card-bg); }
-.tech-stack, .cert-issuer { color: var(--secondary-text); font-size: 0.9rem; font-weight: 500; }
-.card ul { margin-top: 0.8rem; }
-.cert-desc { padding-top: 0.6rem; }
-.card-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: auto; padding-top: 1.1rem; font-size: 0.9rem; }
-.card-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--brand-color); }
-.card-status { color: var(--secondary-text); }
-.cert-preview-btn { padding: 0; border: 0; background: none; color: var(--brand-color); font: inherit; font-weight: 500; cursor: pointer; }
-.cert-preview-btn:hover { text-decoration: underline; }
-.cert-image { display: block; width: 100%; height: auto; margin-top: 1rem; border: 1px solid var(--card-border); border-radius: 6px; cursor: zoom-out; }
+html { scroll-behavior: smooth; }
+section[id], div[id] { scroll-margin-top: 90px; }
+
+/* the sticky menu needs a background, otherwise its text sits on top of the content */
+.section-nav { background: rgba(255, 255, 255, 0.85); }
+html[data-theme="dark"] .section-nav { background: rgba(31, 36, 42, 0.85); }
+
+.hero-section { text-align: left; padding: 3rem 0; margin-bottom: 2rem; }
+.hero-content { display: flex; align-items: center; justify-content: flex-start; gap: 5rem; max-width: 900px; margin: 0; flex-direction: row-reverse; }
+.avatar { width: 190px; height: 190px; object-fit: cover; border-radius: 50%; pointer-events: none; }
+.hero-text h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--heading-color); text-align: left; }
+.subtitle { font-size: 1.2rem; color: var(--secondary-text); margin: 0 0 1.5rem 0; text-align: left; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary, .btn-outline { display: inline-block; padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; transition: all 0.25s ease; }
+.btn-primary { background: var(--brand-color); color: #fff !important; border: 1px solid var(--brand-color); }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-2px); text-decoration: none; box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35); }
+html[data-theme="dark"] .btn-primary { color: #1f242a !important; }
+.btn-outline { background: transparent; color: var(--brand-color) !important; border: 1px solid var(--brand-color); }
+.btn-outline:hover { background: var(--brand-color); color: #fff !important; transform: translateY(-2px); text-decoration: none; }
+
+body { color: var(--primary-text); }
+.about-section > h2, .education-overview > h2, .featured-projects > h2 { color: var(--heading-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+.custom-education-item h3, .custom-project-card h3 { color: var(--brand-color); margin-top: 0; margin-bottom: 0.5rem; border-bottom: 1px solid var(--card-border); }
+.custom-education-item p, .custom-project-card p { color: var(--primary-text); margin-bottom: 0.5rem; }
+.about-section > p { color: var(--primary-text); margin-bottom: 0.5rem; font-size: 1.05rem; line-height: 1.7; }
+.custom-project-card li { color: var(--primary-text); margin-bottom: 0.25rem; }
+.text-secondary { color: var(--secondary-text); }
+
+a { color: var(--link-color); text-decoration: none; font-weight: 500; transition: all 0.2s ease; }
+a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
+
+.custom-project-card, .custom-education-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.5rem; transition: all 0.3s ease; margin-bottom: 1.5rem; }
+.custom-education-item:hover, .custom-project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-color: var(--brand-color); }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.education-overview { margin: 2rem 0; }
+
+.tech-stack { font-size: 0.85rem; color: var(--secondary-text); font-weight: 600; margin: 0 0 0.75rem 0 !important; }
+.private-badge { display: inline-block; margin-top: 0.75rem; padding: 0.25rem 0.7rem; font-size: 0.78rem; font-weight: 600; color: var(--secondary-text); background: transparent; border: 1px solid var(--card-border); border-radius: 20px; }
+.custom-project-card { display: flex; flex-direction: column; }
+.project-footer { margin-top: auto; padding-top: 0.75rem; }
+.project-footer .private-badge { margin-top: 0; }
+.project-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.85rem; font-size: 0.85rem; font-weight: 600; color: var(--brand-color) !important; border: 1px solid var(--brand-color); border-radius: 20px; text-decoration: none !important; transition: all 0.25s ease; }
+.project-link:hover { background: var(--brand-color); color: #fff !important; }
+
+
+.work-experience-section, .volunteer-section { margin: 4rem 0; }
+.work-experience-section > h2, .volunteer-section > h2 { color: var(--heading-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+.custom-job-item, .custom-volunteer-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.5rem; transition: all 0.3s ease; margin-bottom: 1.5rem; }
+.custom-job-item:hover, .custom-volunteer-item:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-color: var(--brand-color); }
+.custom-job-item h3, .custom-volunteer-item h3 { color: var(--brand-color); margin-top: 0; margin-bottom: 0.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem; }
+.job-header, .volunteer-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+.job-meta, .volunteer-meta { text-align: right; }
+.company, .organization { color: var(--brand-color); font-weight: 600; margin-bottom: 0.5rem; }
+.skills-section h2 { margin: 3rem 0 1rem 0; text-align: left; color: var(--heading-color); }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.skills-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.25rem 1.5rem; transition: all 0.3s ease; }
+.skills-card:hover { border-color: var(--brand-color); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+.skills-card h3 { margin: 0 0 0.8rem 0; font-size: 1.05rem; color: var(--brand-color); }
+.skill-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-tags li { margin: 0; padding: 0.3rem 0.8rem; font-size: 0.9rem; line-height: 1.4; color: var(--primary-text); background: #ffffff; border: 1px solid var(--card-border); border-radius: 999px; }
+html[data-theme="dark"] .skill-tags li { background: #1f242a; }
+.job-date, .volunteer-date { color: var(--secondary-text); font-style: italic; font-size: 0.9rem; }
+.course-item { margin-bottom: 0.8rem; }
+.course-name { font-weight: 600; color: var(--primary-text); }
+.instructor { color: var(--secondary-text); font-size: 0.9rem; margin-left: 0.5rem; }
+.custom-job-item ul, .custom-volunteer-item ul { list-style: none; padding-left: 0; margin-top: 0.8rem; }
+.custom-job-item li, .custom-volunteer-item li { color: var(--primary-text); margin-bottom: 0.4rem; position: relative; }
+
+/* ===== CERTIFICATES (چیدمان ۲×۲) ===== */
+.certificates-section, .languages-section { margin: 4rem 0; }
+.certificates-section > h2, .languages-section > h2 { color: var(--heading-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+
+/* 🔹 تغییر اصلی: ستون‌ها همیشه ۲ تا */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.custom-cert-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.custom-cert-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  border-color: var(--brand-color);
+}
+
+.cert-body { padding: 1.5rem; }
+.custom-cert-item h3 { color: var(--brand-color); margin: 0 0 0.4rem 0; font-size: 1.1rem; }
+.cert-issuer { color: var(--primary-text); margin: 0 0 0.5rem 0; font-size: 0.95rem; }
+.cert-date { color: var(--secondary-text); font-style: italic; font-size: 0.85rem; }
+.cert-desc { color: var(--secondary-text); font-size: 0.9rem; line-height: 1.5; margin: 0 0 0.75rem 0; }
+
+.cert-preview-btn {
+  background: transparent;
+  border: 1px dashed var(--card-border);
+  color: var(--secondary-text);
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  margin: 0.5rem 0 0.3rem 0;
+  display: inline-block;
+}
+.cert-preview-btn:hover {
+  border-color: var(--brand-color);
+  color: var(--brand-color);
+  background: rgba(99,102,241,0.05);
+}
+
+.cert-image-wrapper {
+  width: 100%;
+  margin: 0.5rem 0;
+}
+.cert-image-wrapper img.cert-image {
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+}
+
+.cert-link {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-color);
+  margin-top: 0.3rem;
+}
+
+/* Languages */
+.lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.custom-lang-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; flex-direction: column; gap: 0.3rem; transition: all 0.3s ease; }
+.custom-lang-item:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-color: var(--brand-color); }
+.lang-name { font-weight: 700; color: var(--brand-color); font-size: 1.1rem; }
+.lang-level { color: var(--secondary-text); font-size: 0.95rem; }
 
 @media (max-width: 768px) {
-  .hero { gap: 1rem; padding-top: 0.5rem; }
-  .hero-text { padding-bottom: 1.75rem; }
-  .hero h1 { font-size: 2.1rem; }
-  .subtitle { font-size: 1.05rem; margin-bottom: 1.25rem; }
-  .subtitle span { display: block; }
-  .subtitle .sep { display: none; }
-  .hero-actions { gap: 1rem 1.25rem; }
-  .hero-link span { display: none; }
-  .hero-link .icon { font-size: 1.4rem; }
-  .avatar { width: 128px; height: 128px; margin-bottom: -12px; }
-  /* the menu runs edge to edge and scrolls sideways */
-  .section-nav { margin-inline: -30px; padding-inline: 30px; margin-bottom: 2.5rem; gap: 1.4rem; }
-  .home-section { margin-bottom: 3.25rem; }
-  .card-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .card { padding: 1.2rem 1.2rem 1.1rem; }
+  /* on phones and tablets the menu wraps to 2+ lines: let it scroll away instead of covering the screen */
+  .section-nav { gap: 0.4rem 1rem; font-size: 0.85rem; position: static; }
+  .section-nav a { padding: 0.35rem 0; }
+  section[id], div[id] { scroll-margin-top: 80px; }
+  .nav-cv-btn { margin-left: 0; }
+  .hero-content { flex-direction: column; text-align: center; gap: 2rem; max-width: 100%; }
+  .avatar { width: 150px; height: 150px; }
+  .hero-text h1 { font-size: 2rem; text-align: center; }
+  .subtitle { font-size: 1.1rem; text-align: center; }
+  .hero-actions { justify-content: center; }
+  .project-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .custom-project-card, .custom-education-item { padding: 1.2rem; margin-bottom: 1.2rem; }
+  .skills-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .skills-card { padding: 1.1rem 1.2rem; }
+  .job-header, .volunteer-header { flex-direction: column; gap: 0.3rem; }
+  .job-meta, .volunteer-meta { text-align: left; }
+
+  /* 🔹 توی موبایل سرتیفیکیت‌ها تک ستون بشن */
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
 }
-@media (max-width: 600px) {
-  .entry { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
-  .entry-date { font-size: 0.9rem; }
-  .home-section .entry-label { line-height: 1.5; }
+
+@media (max-width: 480px) {
+  .avatar { width: 120px; height: 120px; }
+  .hero-text h1 { font-size: 1.8rem; }
+  .subtitle { font-size: 1rem; }
 }
 </style>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  // Certificate preview: the button switches between "Preview" and "Hide"
-  document.querySelectorAll('.cert').forEach(function (card) {
-    var button = card.querySelector('.cert-preview-btn');
-    var wrapper = card.querySelector('.cert-image-wrapper');
-    var showLabel = button.textContent;
-    function toggle() {
-      var open = wrapper.hidden;
-      wrapper.hidden = !open;
-      button.setAttribute('aria-expanded', open);
-      button.textContent = open ? 'Hide Certificate' : showLabel;
-    }
-    button.addEventListener('click', toggle);
-    wrapper.querySelector('img').addEventListener('click', toggle);
+  // Reveal on scroll
+  const reveals = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Toggle certificate preview: the button stays visible and switches
+  // between "Preview" and "Hide", so the image can always be closed.
+  document.querySelectorAll('.cert-preview-btn').forEach(button => {
+    const showLabel = button.innerHTML;
+    const hideLabel = '✕ Hide Certificate';
+    button.addEventListener('click', function() {
+      const card = this.closest('.custom-cert-item');
+      const wrapper = card.querySelector('.cert-image-wrapper');
+      const open = wrapper.style.display === 'none';
+      wrapper.style.display = open ? 'block' : 'none';
+      this.innerHTML = open ? hideLabel : showLabel;
+    });
   });
 
-  // Mark the section being read in the menu
-  var nav = document.querySelector('.section-nav');
-  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  var current = -1, queued = false;
-  function update() {
-    queued = false;
-    var active = -1;
-    var line = nav.offsetHeight + window.innerHeight * 0.25;
-    sections.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) active = i; });
-    if (nav.getBoundingClientRect().top > 0) active = -1;
-    if (active === current) return;
-    if (links[current]) links[current].removeAttribute('aria-current');
-    current = active;
-    if (!links[current]) return;
-    links[current].setAttribute('aria-current', 'true');
-    // on phones, keep the marked item in view
-    if (nav.scrollWidth > nav.clientWidth) {
-      nav.scrollTo({ left: links[current].offsetLeft - nav.clientWidth / 2 + links[current].offsetWidth / 2 });
-    }
-  }
-  window.addEventListener('scroll', function () {
-    if (!queued) { queued = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
+  // Clicking the certificate image also closes it
+  document.querySelectorAll('.cert-image-wrapper img').forEach(img => {
+    img.style.cursor = 'zoom-out';
+    img.addEventListener('click', function() {
+      const card = this.closest('.custom-cert-item');
+      card.querySelector('.cert-preview-btn').click();
+    });
+  });
+
 });
 </script>

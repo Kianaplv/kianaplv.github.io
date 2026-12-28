@@ -1,7 +1,31 @@
 <style>
 /* Blog styles: same look as the cards on the home page.
    Kept inline (like index.html) so they always load. */
-/* colours: see the top of assets/css/main.scss */
+:root {
+  --page-bg: #ffffff;
+  --primary-text: #2f3032;
+  --secondary-text: #5f6673;
+  --heading-color: #0b0d0f;
+  --brand-color: #5558ea;
+  --link-color: #5558ea;
+  --card-bg: #f5f6f8;
+  --card-border: #e2e4e8;
+  --sign-color: #727278;
+}
+html[data-theme="dark"] {
+  --page-bg: #1f242a;
+  --primary-text: #dfe2e6;
+  --secondary-text: #a3abb8;
+  --heading-color: #f7f8f9;
+  --brand-color: #a3b4ff;
+  --link-color: #a3b4ff;
+  --card-bg: #282e36;
+  --card-border: #3a414c;
+  --sign-color: #CDCDD0;
+}
+.page-content { padding: 2.5rem 0 1rem; }
+.blog-page a { text-underline-offset: 0.18em; }
+.blog-page :focus-visible { outline: 2px solid var(--brand-color); outline-offset: 3px; border-radius: 3px; }
 
 .blog-page { padding: 0.5rem 0 3rem; }
 
