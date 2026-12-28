@@ -2,7 +2,6 @@
   <data class="u-url" href="{{ "/" | relative_url }}"></data>
 
   <div class="wrapper">
-      <!-- لینک‌های اجتماعی فقط با آیکون -->
       <div class="social-links">
         {% if site.github_username %}
           <a href="https://github.com/{{ site.github_username }}" target="_blank" title="GitHub" aria-label="GitHub">
@@ -33,6 +32,5 @@
       <p class="site-last-updated">
         Last updated: <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%B %-d, %Y" }}</time>
       </p>
-    </div>
   </div>
 </footer>

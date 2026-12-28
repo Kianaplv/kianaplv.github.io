@@ -9,6 +9,8 @@ lang: en
 
 tags: [DataEngineer, NewPosition, Jabama]
 
+pinned: true
+
 # Same preview as on LinkedIn. Jabama's image server doesn't open outside Iran, so the image is kept here.
 link_preview_url: "https://www.jabama.com/"
 link_preview_image: /assets/images/previews/jabama.png

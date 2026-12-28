@@ -1,5 +1,7 @@
 <script>
   function hashLocate(hashValue) {
+    // The home page menu uses plain anchors; the browser scrolls to them itself.
+    if (document.querySelector('.section-nav')) return;
     hashValue = hashValue.replace(/^.*#h-/, '');
     hashValue = decodeURIComponent(hashValue);
     var element = document.getElementById(hashValue);

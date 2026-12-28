@@ -1,64 +1,24 @@
 {%- assign date_format = site.yat.date_format | default: "%b %-d, %Y" -%}
-
-{%- assign article = post.content -%}
-{%- assign lang = post.lang -%}
-
-{%- include functions.html func='get_article_excerpt' -%}
-{%- assign article_excerpt = return -%}
 {%- assign post_url = post.url | relative_url -%}
-
-{%- assign name = 'excerpt.image_width' -%}
-{%- include functions.html func='get_value' -%}
-{%- assign image_width = return | default: '38.2%' -%}
-
-{%- assign name = 'excerpt.image_height' -%}
-{%- include functions.html func='get_value' -%}
-{%- assign image_height = return | default: '160px' -%}
-
 {%- comment -%}
   Like LinkedIn: the post's own image if it has one, otherwise a preview of
   the first link in the post (see _plugins/link_preview.rb), otherwise nothing.
 {%- endcomment -%}
-{%- assign post_image = post.image.path
-  | default: post.image
-  | default: post.excerpt_image
-  | default: post.banner.image -%}
-{%- assign link_preview = post.link_preview -%}
+{%- assign post_image = post.image.path | default: post.image -%}
+{%- if post_image == nil and post.link_preview -%}
+  {%- assign post_image = post.link_preview.image -%}
+{%- endif -%}
 
 <li class="post-item {{ post_item_class }}">
-  <h2 class="post-title">
-    <a class="post-link" href="{{ post_url }}">
-      {{ post.title | escape }}
+  <div class="post-body">
+    <h3 class="post-title">
+      <a href="{{ post_url }}">{{ post.title | escape }}</a>
       {%- include views/post-badges.html -%}
-    </a>
-  </h2>
-  <div class="post-meta">
-    <span class="post-date">{% include icon.html name="calendar" %} {{ post.date | date: date_format }}</span>
-    {%- if post.author -%}
-    <span class="post-author left-vsplit">{% include icon.html name="pencil" %} {{ post.author | escape }}</span>
-    {%- endif -%}
+    </h3>
+    <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+    <p class="post-summary">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
   </div>
-  <div class="post-excerpt">
-    {%- if post_image and post_image != 'NO_EXCERPT_IMAGE' -%}
-    <a  class="post-image" href="{{ post_url }}" style="flex: 0 1 {{ image_width }}">
-      <div style="background-image: url({{ post_image | relative_url }}); height: {{ image_height }}"></div>
-    </a>
-    {%- elsif link_preview and link_preview.image -%}
-    <a class="post-image post-link-preview" href="{{ link_preview.url }}" target="_blank" rel="noopener" style="flex: 0 1 {{ image_width }}">
-      <img src="{{ link_preview.image | relative_url }}" alt="" loading="lazy" decoding="async" style="height: {{ image_height }}">
-      <span class="post-link-preview-caption">
-        {%- if link_preview.title -%}<strong>{{ link_preview.title | escape }}</strong>{%- endif -%}
-        <small>{{ link_preview.domain }}</small>
-      </span>
-    </a>
-    {%- endif -%}
-    <a class="post-text" href="{{ post_url }}">
-      <p>{{ article_excerpt }} <span class="read_more">Read More</span></p>
-    </a>
-  </div>
-  <div class="post-tags">
-    {%- for tag in post.tags -%}
-    <span class="post-tag">#{{tag}}</span>
-    {%- endfor -%}
-  </div>
+  {%- if post_image -%}
+  <img class="post-thumb" src="{{ post_image | relative_url }}" alt="" loading="lazy" decoding="async">
+  {%- endif -%}
 </li>
