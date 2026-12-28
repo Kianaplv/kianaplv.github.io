@@ -9,8 +9,10 @@ lang: en
 
 tags: [DataEngineer, NewPosition, Jabama]
 
-# Same preview as on LinkedIn; no card is shown if GitHub's build server can't reach the site.
+# Same preview as on LinkedIn. Jabama's image server doesn't open outside Iran, so the image is kept here.
 link_preview_url: "https://www.jabama.com/"
+link_preview_image: /assets/images/previews/jabama.png
+link_preview_title: "اجاره ویلا، سوئیت، انواع اقامتگاه | رزرو اقساطی ویلا شمال و سراسر ایران | جاباما"
 ---
 
 I'm excited to share that I've joined [Jabama.com](https://www.jabama.com/) as a **Data Engineer**!

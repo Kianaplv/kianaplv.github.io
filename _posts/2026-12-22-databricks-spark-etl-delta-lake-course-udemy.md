@@ -9,8 +9,10 @@ lang: en
 
 tags: [Databricks, ApacheSpark, DeltaLake, DataEngineering, ETL]
 
-# Same preview as on LinkedIn (the course page).
+# Same preview as on LinkedIn. Udemy blocks GitHub's build servers, so the image and title are kept here.
 link_preview_url: "https://www.udemy.com/course/databricks-spark-etl-delta-lake-data-engineering-mastery/"
+link_preview_image: /assets/images/previews/databricks-course.webp
+link_preview_title: "Databricks | Spark ETL & Delta Lake Data Engineering Mastery"
 ---
 
 Happy to share that I've completed the **Databricks &#124; Spark ETL & Delta Lake Data Engineering Mastery** course on Udemy!
