@@ -11,6 +11,8 @@ tags: [ClaudeCode, AI, SoftwareEngineering, BetterAuth, SendGrid]
 
 # Same preview as on LinkedIn (the course page).
 link_preview_url: "https://codewithmosh.com/p/claude-code"
+link_preview_image: /assets/images/previews/claude-code-course.webp
+link_preview_title: "Claude Code for Professional Developers"
 ---
 
 I recently completed **Claude Code for Professional Developers** by Mosh Hamedani.
