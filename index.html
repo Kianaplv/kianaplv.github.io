@@ -18,7 +18,7 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
   <a href="/assets/Kiana_Pahlevan_cv.pdf" class="btn-primary nav-cv-btn" download>Download CV</a>
 </nav>
 
-<div class="hero-section reveal">
+<div class="hero-section">
   <div class="hero-content">
     <img src="/assets/images/avatar.png" alt="Kiana Pahlevan" class="avatar">
     <div class="hero-text">
@@ -30,7 +30,7 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
   </div>
 </div>
 
-<section id="about" class="about-section reveal">
+<section id="about" class="about-section">
   <h2>About Me</h2>
   <p>
     Data Engineer and Computer Science student at Amirkabir University of Technology, working across data pipelines, backend APIs and LLM-based systems.
@@ -110,6 +110,21 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
 <!-- Work Experience Section -->
 <div id="experience" class="work-experience-section reveal">
   <h2>Work Experience</h2>
+
+  <div class="custom-job-item">
+    <div class="job-header">
+      <div>
+        <h3>Data Engineer</h3>
+        <div class="company" translate="no">Jabama</div>
+      </div>
+      <div class="job-meta">
+        <div class="job-date">Dec 2026 - Present</div>
+      </div>
+    </div>
+    <ul>
+      <li>Building data pipelines at Jabama, part of Alibaba Travels Co., a leading online platform for booking non-hotel accommodations in Iran</li>
+    </ul>
+  </div>
 
   <div class="custom-job-item">
     <div class="job-header">
@@ -207,7 +222,7 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
                 <li>Added error recovery so the parser keeps going and reports several syntax errors in one run</li>
                 <li>Built a syntax highlighter on top of the lexer</li>
             </ul>
-            <div class="project-footer"><a class="project-link" href="https://github.com/Kianaplv/bminor-compiler" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+            <div class="project-footer"><a class="project-link" href="https://github.com/Kianaplv/bminor-compiler" target="_blank" rel="noopener">{% include icon.html name="github" %} View on GitHub</a></div>
         </div>
 
         <div class="custom-project-card">
@@ -218,7 +233,7 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
                 <li>Applied scaling, encoding, feature selection and PCA inside scikit-learn Pipelines to avoid data leakage</li>
                 <li>Compared Logistic Regression, Random Forest, Gradient Boosting and SVM using GridSearchCV and multiple metrics (F1, ROC-AUC)</li>
             </ul>
-            <div class="project-footer"><a class="project-link" href="https://github.com/Kianaplv/diabetes-ml-pipeline" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+            <div class="project-footer"><a class="project-link" href="https://github.com/Kianaplv/diabetes-ml-pipeline" target="_blank" rel="noopener">{% include icon.html name="github" %} View on GitHub</a></div>
         </div>
     </div>
 </section>
@@ -338,10 +353,10 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
 <style>
 :root {
   --light-primary-text: #2F3032;
-  --light-secondary-text: #6b7280;
+  --light-secondary-text: #5f6673;
   --light-heading-color: #0B0D0F;
-  --light-brand-color: #6366f1;
-  --light-link-color: #6366f1;
+  --light-brand-color: #5558ea;
+  --light-link-color: #5558ea;
   --light-card-bg: #f3f4f6;
   --light-card-border: #e2e4e8;
   --light-signs: #727278;
@@ -378,14 +393,18 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
   --sign-color: var(--dark-signs);
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Sections fade in on scroll. Not used at the top of the page (name, About), so
+   that shows immediately. Without JavaScript everything is simply visible. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .section-nav {
@@ -445,6 +464,7 @@ html[data-theme="dark"] .section-nav { background: rgba(31, 36, 42, 0.85); }
 .btn-primary, .btn-outline { display: inline-block; padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; transition: all 0.25s ease; }
 .btn-primary { background: var(--brand-color); color: #fff !important; border: 1px solid var(--brand-color); }
 .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); text-decoration: none; box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35); }
+html[data-theme="dark"] .btn-primary { color: #1f242a !important; }
 .btn-outline { background: transparent; color: var(--brand-color) !important; border: 1px solid var(--brand-color); }
 .btn-outline:hover { background: var(--brand-color); color: #fff !important; transform: translateY(-2px); text-decoration: none; }
 

@@ -33,9 +33,9 @@
     </a>
   </h2>
   <div class="post-meta">
-    <span class="post-date"><i class="fa fa-calendar"></i> {{ post.date | date: date_format }}</span>
+    <span class="post-date">{% include icon.html name="calendar" %} {{ post.date | date: date_format }}</span>
     {%- if post.author -%}
-    <span class="post-author left-vsplit"><i class="fa fa-pencil"></i> {{ post.author | escape }}</span>
+    <span class="post-author left-vsplit">{% include icon.html name="pencil" %} {{ post.author | escape }}</span>
     {%- endif -%}
   </div>
   <div class="post-excerpt">

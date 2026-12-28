@@ -11,9 +11,9 @@ $theme-colors: (
 
 // Default brand colors
 $brand-colors: (
-  "purpleblue": #6366f1, ///links
+  "purpleblue": #5558ea, ///links
   "yellow": #ffecb2, ///highlight
-  "graypurpel": #6b7280, //text-sec
+  "graypurpel": #5f6673, //text-sec
 );
 
 $theme-name: "{{ site.theme_color }}";
@@ -37,7 +37,7 @@ $content-width: {{ site.content_width | default: '920px' }};
 
 // Click to top theme
 $click-to-top-light-background-color: {{ site.click_to_top.light.background_color | default: "snowwhite" }};
-$click-to-top-light-color: {{ site.click_to_top.light.color | default: "#6366f1" }};
+$click-to-top-light-color: {{ site.click_to_top.light.color | default: "#5558ea" }};
 $click-to-top-dark-background-color: {{ site.click_to_top.dark.background_color | default: "#1F242A" }};
 $click-to-top-dark-color: {{ site.click_to_top.dark.color | default: "#91a7ff" }};
 
@@ -60,6 +60,15 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
 .site-header .page-link {
   color: var(--primary-text) !important;
   transition: color 0.3s ease;
+}
+
+/* Inline SVG icons (_includes/icon.html) */
+.icon {
+  display: inline-block;
+  width: auto;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
 }
 
 /* استایل آیکون‌های اجتماعی بدون دایره */
@@ -85,7 +94,7 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
   transform: translateY(-2px) scale(1.2);
 }
 
-.social-links i {
+.social-links .icon {
   font-size: 1.6em;
 }
 
@@ -95,7 +104,7 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
     gap: 2.5rem;
   }
   
-  .social-links i {
+  .social-links .icon {
     font-size: 1.4em;
   }
 } 
@@ -111,7 +120,7 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
     border-radius: 8px;
     text-decoration: none !important;
 }
-.post-excerpt .post-link-preview:hover { border-color: #6366f1; }
+.post-excerpt .post-link-preview:hover { border-color: #5558ea; }
 .post-link-preview-caption {
     display: flex;
     flex-direction: column;
@@ -127,11 +136,11 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
-.post-link-preview-caption small { opacity: 0.7; }
+.post-link-preview-caption small { color: #5f6673; }
 
 /* Home page: link under the latest / pinned posts */
 .home-all-posts { margin: 0.5rem 0 1.5rem; }
-.home-all-posts a { color: #6366f1; font-weight: 600; text-decoration: none; }
+.home-all-posts a { color: #5558ea; font-weight: 600; text-decoration: none; }
 .home-all-posts a:hover { text-decoration: underline; }
 
 /* Dark mode: the home page post list uses a fixed dark grey for the excerpt,
@@ -143,7 +152,7 @@ html[data-theme="dark"] .pagination .post-meta {
 }
 html[data-theme="dark"] .pagination .post-meta { color: #9CA3AF; }
 html[data-theme="dark"] .pagination .read_more { color: #91a7ff; }
-html[data-theme="dark"] .post-link-preview-caption small { color: #9CA3AF; opacity: 1; }
+html[data-theme="dark"] .post-link-preview-caption small { color: #9CA3AF; }
 html[data-theme="dark"] .home-all-posts a { color: #91a7ff; }
 
 /* Footer: last updated date, pinned to the bottom-left corner of the page */
@@ -154,7 +163,7 @@ footer.site-footer { position: relative; }
     bottom: 0.6rem;
     margin: 0;
     font-size: 0.75rem;
-    color: #6b7280;
+    color: #5f6673;
 }
 @media (max-width: 600px) {
     /* not enough room beside the icons on phones: put it under them */
@@ -175,8 +184,8 @@ html[data-theme="dark"] .site-last-updated { color: #9CA3AF; }
 .post-link-preview-caption strong { unicode-bidi: plaintext; text-align: start; }
 
 /* Tags are labels (the theme's tag pages are not used) */
-.post-tags span.post-tag { cursor: default; color: #6366f1; }
-.post-tags span.post-tag:hover { color: #6366f1; }
+.post-tags span.post-tag { cursor: default; color: #5558ea; }
+.post-tags span.post-tag:hover { color: #5558ea; }
 html[data-theme="dark"] .post-tags span.post-tag, html[data-theme="dark"] .post-tags span.post-tag:hover { color: #91a7ff; }
 
 /* Phone menu icon (☰): the theme makes it white, which is invisible on the light header */
@@ -214,3 +223,6 @@ html.translated-rtl .page-content li { line-height: 1.9; }
     object-fit: cover;
     flex: none;
 }
+
+/* PINNED / NEW labels: darker purple so the white text is readable */
+html:not([data-theme="dark"]) .post-badge { background-color: #5558ea; }

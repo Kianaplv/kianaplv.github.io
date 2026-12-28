@@ -75,16 +75,6 @@ div#google_translate_element {
     span:first-child {
       display: none;
     }
-
-    &:before {
-      content: "\f1ab  \f0d7";
-      font-family: FontAwesome;
-      font-size: initial;
-      color: #fefefe;
-      border: 1px solid #fefefe85;
-      border-radius: 3px;
-      padding: 3px 6px;
-    }
   }
 }
 
@@ -186,11 +176,6 @@ body {
       visibility: visible;
       box-shadow: 0 0 9px 3px rgba(0, 0, 0, .06);
     }
-  }
-
-  &:before {
-    content: "\f1ab  \f0d7";
-    font-family: FontAwesome;
   }
 }
 
