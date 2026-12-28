@@ -54,11 +54,112 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
 
 @import "yat";
 
+/* ---------- Colour palette ----------
+   Every colour of the site (home page, blog, header, footer) is set here,
+   once for light mode and once for dark mode.
+   Base palette: #e63946 #f1faee #a8dadc #457b9d #1d3557
+   https://coolors.co/palette/e63946-f1faee-a8dadc-457b9d-1d3557
+   Some shades are slightly darker or lighter so that text stays readable. */
+:root {
+  color-scheme: light;
+  --page-bg: #fcfffb;
+  --header-bg: #f1faee;       /* header and footer */
+  --header-text: #1d3557;
+  --heading-color: #1d3557;
+  --primary-text: #2b4263;
+  --secondary-text: #3d6c8b;
+  --brand-color: #c92a37;     /* links and accents */
+  --link-color: #c92a37;
+  --button-bg: #d62c3a;
+  --button-text: #ffffff;
+  --line-color: #c9e4e1;
+  --sign-color: #1d3557;      /* footer icons */
+  --shadow-color: #{"rgba(29, 53, 87, 0.12)"};
+
+  --card-bg: #f1faee;
+  --card-heading: #1d3557;
+  --card-text: #2b4263;
+  --card-muted: #3d6c8b;
+  --card-accent: #c92a37;
+  --card-line: #c9e4e1;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #2b5273;
+  --header-bg: #1d3557;
+  --header-text: #f1faee;
+  --heading-color: #f1faee;
+  --primary-text: #f1faee;
+  --secondary-text: #a8dadc;
+  --brand-color: #a8dadc;
+  --link-color: #a8dadc;
+  --button-bg: #a8dadc;
+  --button-text: #122238;
+  --line-color: #53748c;
+  --sign-color: #f1faee;
+  --shadow-color: #{"rgba(0, 0, 0, 0.35)"};
+
+  --card-bg: #1d3557;
+  --card-heading: #f1faee;
+  --card-text: #f1faee;
+  --card-muted: #a8dadc;
+  --card-accent: #a8dadc;
+  --card-line: #475c75;
+}
+body {
+  --card-border: var(--line-color);
+  --tag-text: var(--primary-text);
+  --tag-border: var(--line-color);
+}
+/* Text inside cards uses the card colours */
+.custom-education-item, .custom-project-card, .custom-job-item, .custom-volunteer-item,
+.skills-card, .custom-cert-item, .custom-lang-item,
+.blog-card, .blog-post-nav-link, .link-preview {
+  --heading-color: var(--card-heading);
+  --primary-text: var(--card-text);
+  --secondary-text: var(--card-muted);
+  --brand-color: var(--card-accent);
+  --link-color: var(--card-accent);
+  --card-border: var(--card-line);
+}
+
+/* The theme (_sass/yat) has its own fixed colours: use the palette instead */
+html[data-theme] body {
+  background-color: var(--page-bg);
+  color: var(--primary-text);
+
+  .site-header { background-color: var(--header-bg); }
+  .site-header .site-nav input:checked ~ .trigger { background-color: var(--header-bg); }
+  .site-header .menu-icon > svg { fill: var(--header-text) !important; }
+  .site-header .ct-language-dropdown { color: var(--header-text); background-color: var(--header-bg); }
+  .site-header .ct-language-selected,
+  .site-header .ct-language-dropdown li:hover { background-color: var(--line-color) !important; }
+
+  footer.site-footer { background-color: var(--header-bg); color: var(--header-text); }
+
+  .pagination .post-link { color: var(--heading-color); }
+  .pagination .post-text,
+  .pagination .post-text p { color: var(--primary-text); }
+  .pagination .post-meta { color: var(--secondary-text); }
+  .pagination .read_more { color: var(--brand-color); }
+  .pagination .post-list > li:not(:last-child) { border-bottom-color: var(--line-color); }
+  .post-badges .post-badge { background-color: var(--button-bg); color: var(--button-text) !important; }
+
+  .click-to-top { background-color: var(--card-bg); color: var(--card-accent); }
+
+  .theme-toggle label { background-color: var(--card-bg); box-shadow: inset 0 0 0 1px var(--line-color); }
+  .theme-toggle label .toggle { background-color: var(--button-bg) !important; }
+  .theme-toggle label .light,
+  .theme-toggle label .dark { color: var(--card-muted) !important; }
+}
+html[data-theme="light"] body .theme-toggle label .light,
+html[data-theme="dark"] body .theme-toggle label .dark { color: var(--button-text) !important; }
+
 // Override header text colors
 .site-header,
 .site-header a,
 .site-header .page-link {
-  color: var(--primary-text) !important;
+  color: var(--header-text) !important;
   transition: color 0.3s ease;
 }
 
@@ -84,13 +185,15 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
   align-items: center;
   justify-content: center;
   color: var(--sign-color);
+  opacity: 0.85;
   text-decoration: none;
   transition: all 0.3s ease;
   padding: 0.5rem;
 }
 
 .social-links a:hover {
-  color: var(--brand-color);
+  color: var(--sign-color);
+  opacity: 1;
   transform: translateY(-2px) scale(1.2);
 }
 
@@ -116,11 +219,12 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid rgba(127, 127, 127, 0.25);
+    border: 1px solid var(--line-color);
     border-radius: 8px;
+    color: var(--primary-text);
     text-decoration: none !important;
 }
-.post-excerpt .post-link-preview:hover { border-color: #5558ea; }
+.post-excerpt .post-link-preview:hover { border-color: var(--brand-color); }
 .post-link-preview-caption {
     display: flex;
     flex-direction: column;
@@ -136,27 +240,15 @@ $selection-background-color: unquote("{{ site.selection.background_color }}");
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
-.post-link-preview-caption small { color: #5f6673; }
+.post-link-preview-caption small { color: var(--secondary-text); }
 
 /* Home page: "Posts" title, same look as the other section titles */
 .home-posts-title { color: var(--heading-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
 
 /* Home page: link under the latest / pinned posts */
 .home-all-posts { margin: 0.5rem 0 1.5rem; }
-.home-all-posts a { color: #5558ea; font-weight: 600; text-decoration: none; }
+.home-all-posts a { color: var(--brand-color); font-weight: 600; text-decoration: none; }
 .home-all-posts a:hover { text-decoration: underline; }
-
-/* Dark mode: the home page post list uses a fixed dark grey for the excerpt,
-   date and "Read More", which disappears on the dark background. */
-html[data-theme="dark"] .pagination .post-text,
-html[data-theme="dark"] .pagination .post-text p,
-html[data-theme="dark"] .pagination .post-meta {
-    color: #E7E9E9;
-}
-html[data-theme="dark"] .pagination .post-meta { color: #9CA3AF; }
-html[data-theme="dark"] .pagination .read_more { color: #91a7ff; }
-html[data-theme="dark"] .post-link-preview-caption small { color: #9CA3AF; }
-html[data-theme="dark"] .home-all-posts a { color: #91a7ff; }
 
 /* Footer: last updated date, pinned to the bottom-left corner of the page */
 footer.site-footer { position: relative; }
@@ -166,13 +258,12 @@ footer.site-footer { position: relative; }
     bottom: 0.6rem;
     margin: 0;
     font-size: 0.75rem;
-    color: #5f6673;
+    color: var(--header-text);
 }
 @media (max-width: 600px) {
     /* not enough room beside the icons on phones: put it under them */
     .site-last-updated { position: static; padding: 0.25rem 0 0.6rem; }
 }
-html[data-theme="dark"] .site-last-updated { color: #9CA3AF; }
 
 /* Link preview on the home page: the theme gives the image a flex size that
    collapses it to 0 when the card stacks vertically. Keep it at its own height. */
@@ -187,12 +278,8 @@ html[data-theme="dark"] .site-last-updated { color: #9CA3AF; }
 .post-link-preview-caption strong { unicode-bidi: plaintext; text-align: start; }
 
 /* Tags are labels (the theme's tag pages are not used) */
-.post-tags span.post-tag { cursor: default; color: #5558ea; }
-.post-tags span.post-tag:hover { color: #5558ea; }
-html[data-theme="dark"] .post-tags span.post-tag, html[data-theme="dark"] .post-tags span.post-tag:hover { color: #91a7ff; }
-
-/* Phone menu icon (☰): the theme makes it white, which is invisible on the light header */
-html:not([data-theme="dark"]) header.site-header .menu-icon > svg { fill: #374151 !important; }
+.post-tags span.post-tag { cursor: default; color: var(--brand-color); }
+.post-tags span.post-tag:hover { color: var(--brand-color); }
 
 /* Translate menu: language codes instead of flags */
 .ct-language-dropdown .lang-code {
@@ -226,6 +313,3 @@ html.translated-rtl .page-content li { line-height: 1.9; }
     object-fit: cover;
     flex: none;
 }
-
-/* PINNED / NEW labels: darker purple so the white text is readable */
-html:not([data-theme="dark"]) .post-badge { background-color: #5558ea; }

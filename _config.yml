@@ -107,13 +107,13 @@ lang: "en"  # default lang is en
 #     img: https://cdn.countryflags.com/thumbs/russia/flag-400.png
 #     text: Russian
 
-theme_color: "spacegrey"
-brand_color: "#91a7ff"
+theme_color: "#f1faee"
+brand_color: "#c92a37"
 
 # You can custom selection style
 selection:
-  color: "#2F3032"
-  background_color: "#ffecb2"
+  color: "#122238"
+  background_color: "#a8dadc"
 
 # Night/Dark mode
 # Default mode is "auto", "auto" is for auto nightshift

@@ -351,47 +351,7 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
 </section>
 
 <style>
-:root {
-  --light-primary-text: #2F3032;
-  --light-secondary-text: #5f6673;
-  --light-heading-color: #0B0D0F;
-  --light-brand-color: #5558ea;
-  --light-link-color: #5558ea;
-  --light-card-bg: #f3f4f6;
-  --light-card-border: #e2e4e8;
-  --light-signs: #727278;
-
-  --dark-primary-text: #E7E9E9;
-  --dark-secondary-text: #9CA3AF;
-  --dark-heading-color: #74c0fc;
-  --dark-brand-color: #91a7ff;
-  --dark-link-color: #91a7ff;
-  --dark-card-bg: #323945;
-  --dark-card-border: #3a4150;
-  --dark-signs: #CDCDD0;
-}
-
-:root {
-  --primary-text: var(--light-primary-text);
-  --secondary-text: var(--light-secondary-text);
-  --heading-color: var(--light-heading-color);
-  --brand-color: var(--light-brand-color);
-  --link-color: var(--light-link-color);
-  --card-bg: var(--light-card-bg);
-  --card-border: var(--light-card-border);
-  --sign-color: var(--light-signs);
-}
-
-[data-theme="dark"] {
-  --primary-text: var(--dark-primary-text);
-  --secondary-text: var(--dark-secondary-text);
-  --heading-color: var(--dark-heading-color);
-  --brand-color: var(--dark-brand-color);
-  --link-color: var(--dark-link-color);
-  --card-bg: var(--dark-card-bg);
-  --card-border: var(--dark-card-border);
-  --sign-color: var(--dark-signs);
-}
+/* Colours (light and dark) are defined in one place: assets/css/main.scss, "Colour palette" */
 
 /* Sections fade in on scroll. Not used at the top of the page (name, About), so
    that shows immediately. Without JavaScript everything is simply visible. */
@@ -434,9 +394,9 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
   padding: 0.4rem 1.2rem;
   font-size: 0.9rem;
   font-weight: 600;
-  background: var(--brand-color);
-  color: #fff !important;
-  border: 1px solid var(--brand-color);
+  background: var(--button-bg);
+  color: var(--button-text) !important;
+  border: 1px solid var(--button-bg);
   border-radius: 8px;
   transition: all 0.25s ease;
   white-space: nowrap;
@@ -445,15 +405,14 @@ description: "Kiana Pahlevan is a Data Engineer and Computer Science student at 
   opacity: 0.9;
   transform: translateY(-2px);
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 6px 18px var(--shadow-color);
 }
 
 html { scroll-behavior: smooth; }
 section[id], div[id] { scroll-margin-top: 90px; }
 
 /* the sticky menu needs a background, otherwise its text sits on top of the content */
-.section-nav { background: rgba(255, 255, 255, 0.85); }
-html[data-theme="dark"] .section-nav { background: rgba(31, 36, 42, 0.85); }
+.section-nav { background: color-mix(in srgb, var(--page-bg) 88%, transparent); }
 
 .hero-section { text-align: left; padding: 3rem 0; margin-bottom: 2rem; }
 .hero-content { display: flex; align-items: center; justify-content: flex-start; gap: 5rem; max-width: 900px; margin: 0; flex-direction: row-reverse; }
@@ -462,11 +421,10 @@ html[data-theme="dark"] .section-nav { background: rgba(31, 36, 42, 0.85); }
 .subtitle { font-size: 1.2rem; color: var(--secondary-text); margin: 0 0 1.5rem 0; text-align: left; }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 .btn-primary, .btn-outline { display: inline-block; padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; transition: all 0.25s ease; }
-.btn-primary { background: var(--brand-color); color: #fff !important; border: 1px solid var(--brand-color); }
-.btn-primary:hover { opacity: 0.9; transform: translateY(-2px); text-decoration: none; box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35); }
-html[data-theme="dark"] .btn-primary { color: #1f242a !important; }
+.btn-primary { background: var(--button-bg); color: var(--button-text) !important; border: 1px solid var(--button-bg); }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-2px); text-decoration: none; box-shadow: 0 6px 18px var(--shadow-color); }
 .btn-outline { background: transparent; color: var(--brand-color) !important; border: 1px solid var(--brand-color); }
-.btn-outline:hover { background: var(--brand-color); color: #fff !important; transform: translateY(-2px); text-decoration: none; }
+.btn-outline:hover { background: var(--button-bg); border-color: var(--button-bg); color: var(--button-text) !important; transform: translateY(-2px); text-decoration: none; }
 
 body { color: var(--primary-text); }
 .about-section > h2, .education-overview > h2, .featured-projects > h2 { color: var(--heading-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
@@ -480,7 +438,7 @@ a { color: var(--link-color); text-decoration: none; font-weight: 500; transitio
 a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
 
 .custom-project-card, .custom-education-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.5rem; transition: all 0.3s ease; margin-bottom: 1.5rem; }
-.custom-education-item:hover, .custom-project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-color: var(--brand-color); }
+.custom-education-item:hover, .custom-project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px var(--shadow-color); border-color: var(--brand-color); }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
 .education-overview { margin: 2rem 0; }
 
@@ -490,13 +448,13 @@ a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
 .project-footer { margin-top: auto; padding-top: 0.75rem; }
 .project-footer .private-badge { margin-top: 0; }
 .project-link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.85rem; font-size: 0.85rem; font-weight: 600; color: var(--brand-color) !important; border: 1px solid var(--brand-color); border-radius: 20px; text-decoration: none !important; transition: all 0.25s ease; }
-.project-link:hover { background: var(--brand-color); color: #fff !important; }
+.project-link:hover { background: var(--button-bg); border-color: var(--button-bg); color: var(--button-text) !important; }
 
 
 .work-experience-section, .volunteer-section { margin: 4rem 0; }
 .work-experience-section > h2, .volunteer-section > h2 { color: var(--heading-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
 .custom-job-item, .custom-volunteer-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.5rem; transition: all 0.3s ease; margin-bottom: 1.5rem; }
-.custom-job-item:hover, .custom-volunteer-item:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-color: var(--brand-color); }
+.custom-job-item:hover, .custom-volunteer-item:hover { transform: translateY(-4px); box-shadow: 0 8px 25px var(--shadow-color); border-color: var(--brand-color); }
 .custom-job-item h3, .custom-volunteer-item h3 { color: var(--brand-color); margin-top: 0; margin-bottom: 0.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem; }
 .job-header, .volunteer-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
 .job-meta, .volunteer-meta { text-align: right; }
@@ -504,11 +462,10 @@ a:hover { color: var(--link-color); opacity: 0.8; text-decoration: underline; }
 .skills-section h2 { margin: 3rem 0 1rem 0; text-align: left; color: var(--heading-color); }
 .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .skills-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.25rem 1.5rem; transition: all 0.3s ease; }
-.skills-card:hover { border-color: var(--brand-color); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+.skills-card:hover { border-color: var(--brand-color); box-shadow: 0 8px 25px var(--shadow-color); }
 .skills-card h3 { margin: 0 0 0.8rem 0; font-size: 1.05rem; color: var(--brand-color); }
 .skill-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.skill-tags li { margin: 0; padding: 0.3rem 0.8rem; font-size: 0.9rem; line-height: 1.4; color: var(--primary-text); background: #ffffff; border: 1px solid var(--card-border); border-radius: 999px; }
-html[data-theme="dark"] .skill-tags li { background: #1f242a; }
+.skill-tags li { margin: 0; padding: 0.3rem 0.8rem; font-size: 0.9rem; line-height: 1.4; color: var(--tag-text); background: var(--page-bg); border: 1px solid var(--tag-border); border-radius: 999px; }
 .job-date, .volunteer-date { color: var(--secondary-text); font-style: italic; font-size: 0.9rem; }
 .course-item { margin-bottom: 0.8rem; }
 .course-name { font-weight: 600; color: var(--primary-text); }
@@ -538,7 +495,7 @@ html[data-theme="dark"] .skill-tags li { background: #1f242a; }
 }
 .custom-cert-item:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 25px var(--shadow-color);
   border-color: var(--brand-color);
 }
 
@@ -564,7 +521,7 @@ html[data-theme="dark"] .skill-tags li { background: #1f242a; }
 .cert-preview-btn:hover {
   border-color: var(--brand-color);
   color: var(--brand-color);
-  background: rgba(99,102,241,0.05);
+  background: color-mix(in srgb, var(--brand-color) 8%, transparent);
 }
 
 .cert-image-wrapper {
@@ -591,7 +548,7 @@ html[data-theme="dark"] .skill-tags li { background: #1f242a; }
 /* Languages */
 .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
 .custom-lang-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 1.2rem 1.5rem; display: flex; flex-direction: column; gap: 0.3rem; transition: all 0.3s ease; }
-.custom-lang-item:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-color: var(--brand-color); }
+.custom-lang-item:hover { transform: translateY(-4px); box-shadow: 0 8px 25px var(--shadow-color); border-color: var(--brand-color); }
 .lang-name { font-weight: 700; color: var(--brand-color); font-size: 1.1rem; }
 .lang-level { color: var(--secondary-text); font-size: 0.95rem; }
 
